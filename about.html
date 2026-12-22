@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 深岩银河 · 中文百科</title>
+<meta name="description" content="内容基线、来源与授权说明。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body class="page-about">
+<a class="skip" href="#main">跳到正文</a>
+<header class="gmenu">
+  <nav class="crumbs" aria-label="面包屑"><a class="crumb crumb--home" href="index.html">深岩银河<span class="crumb__sub"> · 中文百科</span></a><span class="crumb__sep" aria-hidden="true">/</span><a class="crumb crumb--cur" href="about.html" aria-current="page">关于</a></nav>
+  <nav class="gtabs" id="gtabs" aria-label="站点栏目"><a class="gtab" href="creature-bestiary.html"><span>生物</span></a><a class="gtab" href="weapon-bench.html"><span>武器</span></a><a class="gtab" href="terrain-and-resources.html"><span>地形和资源</span></a><a class="gtab" href="missions.html"><span>任务</span></a><a class="gtab" href="perks.html"><span>特长</span></a><a class="gtab" href="damage-and-buffs.html"><span>伤害和buff</span></a><a class="gtab" href="spacerig.html"><span>太空钻台</span></a><a class="gtab" href="roles.html"><span>职业</span></a><a class="gtab gtab--minor is-on" href="about.html" aria-current="page"><span>关于</span></a></nav>
+  <div class="gmenu__right">
+    <form class="topsearch" role="search" action="search.html" method="get">
+      <label class="topsearch__label" for="topsearch-q">搜索词条</label>
+      <input class="topsearch__input" type="search" id="topsearch-q" name="q"
+             placeholder="搜索词条…" autocomplete="off">
+      <button class="topsearch__btn" type="submit">搜索</button>
+    </form>
+    <a class="topsearch__go" href="search.html" aria-label="进入全站搜索">搜索</a>
+    <button class="drawer-btn" type="button" data-drawer aria-expanded="false" aria-controls="gtabs">菜单</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="main" id="main"><article class="doc">
+  <div class="doc__win">
+    <header class="doc__head">
+      <p class="kicker">关于</p>
+      <h1>这本百科是什么</h1>
+      <p class="doc__sum">一份中文的深岩银河百科：图鉴词条是主体，交互图鉴与武器加点台为辅。非官方，不追求全量数据表。</p>
+      <div class="doc__meta"><span>内容基线 第七赛季：应急预案（2026）</span><span>最近更新 2026-12-22</span><span>首版 2026-12</span></div>
+    </header>
+
+    <h2 id="scope">写了什么，没写什么</h2>
+    <p>词条主体是八类图鉴（生物、武器、特长、任务、地形和资源、伤害和buff、太空钻台、职业），按主题讲透机制。<a href="weapon-bench.html">武器</a>一页把词条与交互式加点台合并：上半选中武器、逐级加模组、换超频，实时看数据变化（数值全部取自游戏本体 pak）；下半是四职业武器定位、配装与弹药账。<a href="spacerig.html">太空钻台</a>一页按分区介绍设施、终端、深渊酒吧与第七赛季改造；<a href="roles.html">职业</a>一页按四职业介绍专属装备、武器选择与取舍。全站支持<a href="search.html">关键词搜索</a>。</p>
+
+    <h2 id="sources">参考资料</h2>
+    <ul class="ref-sources"><li><a href="https://deeprockgalactic.wiki.gg/" target="_blank" rel="noopener">官方维基总览 ↗</a></li><li><a href="https://deeprockgalactic.wiki.gg/wiki/Update_History" target="_blank" rel="noopener">官方更新历史 ↗</a></li></ul>
+    <p class="wiki-note">以上为外部站点链接，仅作参考与追溯；机制与数值如与游戏内表现不一致，以游戏内为准。</p>
+
+    <h2 id="rights">授权与素材</h2>
+    <p>本站是非官方粉丝作品，与 Ghost Ship Games 无关。页面上的游戏图标取自游戏本体资源，仅作解说用途，版权归 Ghost Ship Games 所有；界面图形（斜切按钮、六边形芯片、扫描线）用 CSS 与内联 SVG 绘制。深岩银河及相关名称归 Ghost Ship Games 所有。</p>
+
+    <h2 id="gaps">已知待核</h2>
+    <ul>
+      <li>各难度下的具体经济倍率没有逐项核对，正文里不写这些数字。</li>
+      <li>武器页加点台的 21 把武器数值全部由游戏本体 pak 解析生成；后续游戏更新需重跑提取管线。</li>
+      <li>赛季内容随版本变化，遇到与游戏内不一致的地方，以游戏内为准。</li>
+    </ul>
+
+    <h2 id="updates">更新记录</h2>
+    <ul class="updates__list"><li><span class="updates__date">2026-12-22</span><span class="updates__text">新增职业交互图鉴（roles.html，D-RL1～D-RL7）：左栏总览加四职业共 5 条——四职业总览（对照表与机制互补）、侦察兵 / 工程师 / 钻机手 / 枪手；右栏职业速览、专属装备 chips（探险工具 / 支援工具 / 护甲内衬 / 投掷物）与 Wiki 式长文（定位、专属装备机制、武器与投掷物、取舍与配合），武器链接到武器加点台；新增第 8 个图鉴 slug roles、首页第 8 张分类卡「职业」、第 7 列常用条目与 5 张本地配图 / 图标</span></li><li><span class="updates__date">2026-12-22</span><span class="updates__text">武器加点台（D-R23）：左侧数值面板改为实时动态行——后坐力 / 护甲破坏 / 弱点伤害加成 / 基础散布 / 最大散布 / 击晕几率与时长 / 连发次数等可选行默认隐藏，选中触碰它们的模组或超频时按游戏内面板顺序加入并带入场高亮，取消选择即隐藏，悬停模组可预览新增行；底部特殊效果改为逐行橙色「+ 效果」追加；补齐 21 把武器的可选行默认值（护甲破坏默认 100%，硬质子弹 +500% 后显示 600%），击晕时长补一位小数、弱点伤害加成带 + 号</span></li><li><span class="updates__date">2026-12-22</span><span class="updates__text">新增太空钻台交互图鉴（spacerig.html，D-SR1～D-SR6）：左栏总览加七大分区共 24 条——公共区（个人船舱与关键绩效指标终端 / 员工衣柜 / 医疗站 / 纪念堂与晋升终端）、装备区（装备终端 / 无人机定制 / 十字镐定制）、任务区（任务终端 / 战役面板 / 空降舱）、交易区（时装商店 / 矿物交易终端 / 赛季终端）、休闲区（深渊酒吧 / 点唱机 / 踢桶游戏 / 飞扬的小靴）、深潜区（深潜终端 / 锻造台）、其他与彩蛋（太空球 / 信息频道 / 彩蛋 / 第七赛季改造）；右栏设施速览 + Wiki 式长文与啤酒小表；新增第 7 个图鉴 slug spacerig、首页第 7 张分类卡与 19 张本地配图 / 图标</span></li><li><span class="updates__date">2026-12-22</span><span class="updates__text">地形和资源图鉴改版（D-TR9～D-TR12）：右栏改为 Wiki 式长文 + 实景配图——地形机制合并官方维基 Terrain 页（普通岩 / 基岩 / 压缩花岗岩 / 压实泥土 / 矿渣 / 岩痘六类岩石 + 硬度表 + 四件位移装备）与原有四节操作向内容；生态区从「速览」升级为左栏独立一组 11 条（预览图 + 环境危险 / 生物 / 地形特征 / 矿石 / 冷知识）；14 种资源保留速查条（关键数字铭牌 + 富集生态区 chips）并补长文与实景图；深链改为 #mech / #bio-&lt;id&gt; / #res-&lt;id&gt;；按各矿物页复核修正熔炼矿富集生态区与压缩金块价值口径；新增 38 张本地 webp 配图</span></li><li><span class="updates__date">2026-12-22</span><span class="updates__text">任务图鉴改版（D-MS11～D-MS14）：右栏改为 Wiki 式长文 + 配图，六组全改——10 类任务 / 深潜与精英深潜 / 危险加成 / 30 条突变器 / 10 项随机事件 / 7 个季节事件均补任务控制台词、小节、列表、表格与中文图注；配额面板、次要目标 chips、危险加成三张小表与警告风险奖励角标作为辅助保留；新增 78 张本地 webp 配图（任务类型 / 突变器横幅 / 随机事件 / 季节横幅）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">武器加点台（D-R22）：补全特殊属性描述（新增 special_extract.py 从游戏本体资产解析状态增伤 / 异常状态 / 伤害转化 / 换弹机制 / 弹种切换，并补齐引擎后缀机制如仁慈超度对冰冻 / 燃烧 / 击晕目标 +50%、电击装填、死亡标记、废热回导、护能传导、旋转控制等）；左侧数值面板改为逐武器对齐游戏内 Equipment stats（补入射程 / 热量 / 冷却 / 蓄力 / 锁定 / 弹丸数 / 充能 / 压力 / 蚀泥坑等行，M1000 蓄力加成按百分比显示并实时计算蓄力伤害）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">新增任务交互图鉴（missions.html，D-MS1～D-MS10）：左栏六组——10 类任务（含深层扫描、重型探采）/ 深潜与精英深潜 / 危险加成 / 30 条突变器（警告 20 + 异常 10）/ 10 项随机事件 / 7 个季节事件；任务类型可按长度 + 复杂度选配额与收益，警告条目带风险奖励角标，危险加成只给三张小表与 5+ 注记（不做总倍率计算器）；旧 ref/missions.html 改跳转壳，旧长文要点并入新页导语与词条概述；补录任务相关官方译名 100 余条</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C26）：特殊机制移入右侧简介卡——「图鉴描述」下方新增「特殊机制」块（橙信号条 + 六边形芯片标），覆盖 24 种有特殊机制的生物（典狱长「防御增强」回血与减伤 ×0.5、刀锋异虫致残挥砍减速、禁卫异虫重甲格挡与死亡毒雾、无畏异虫腹部外壳再生、巢主无畏异虫哨卫与增生突起、王草破绽窗口与治疗荚实、看守者进气口、深渊复仇者绞杀协议等，均据官方维基 Combat 正文）；生物数据面板的「特殊」行随之移除，搜索索引并入机制文案</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">武器加点台（D-R21）：补全 102 个模组 / 超频的特殊属性描述——触发条件、状态效果、范围、时长、几率与代价（如战斗狂潮、专注悬停、神经套索、护盾超载器、冰锥、灼热浪潮），并补齐高速榴弹与三重过滤燃油的说明；全部 519 个模组与超频现均带属性 chip</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">武器加点台（D-R20）：特殊道具（探险工具 / 支援工具）与四职业护甲内衬接入逐级改装树与实时数值（无超频模组）；16 种投掷物改为展示官方描述与数值描述（伤害 / 半径 / 持续时间 / 数量等）；顺带修正枪手与钻机手投掷物归属（燃烧手雷归枪手、高爆手雷归钻机手）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">武器加点台（D-R19）：顶部武器选择框改为按职业折叠，点击展开该职业全部条目（主武器 / 副武器 / 特殊道具 / 投掷物），并补齐四职业的探险工具、支援工具、护甲内衬与 16 种投掷物；特殊道具与投掷物没有模组栏，仅展示条目信息</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">新增伤害和buff交互图鉴（damage-and-buffs.html，D-DB1～D-DB16）：左栏三组共 43 条——19 种伤害类型（常见 9 / 罕见 4 / 特殊 4 / 其他 2）、7 条伤害机制（护甲 / 弱点 / 抗性 / 材料标记 / 范围与持续伤害 / 友军伤害 / 风险与人数缩放）、17 条状态效果（元素与持续伤害 8 / 控制与减益 5 / 玩家侧与增益 4）；风险 × 人数缩放面板可选风险 1–5 / 3.5 / 4.5 / 5.5 与 1–4 人，5+ 突变器只列分项不做叠加；伤害类型条目附抗性 / 弱点生物深链，状态条目附武器来源；新增第 6 个图鉴 slug damage 与 ref/damage.html 概述、首页第 6 张分类卡与搜索条目；全站「击晕」统一更名「击晕」（面板 label、模组名、描述引用一并改，历史决策文档保留原文）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C25）：被动生物标注——按官方维基 Creatures 页 Passive Creatures 分类（CreatureStats.species 为 Beneficial Critter / Neutral Critter，共 11 种：嗜矿异虫、掠夺虫、黄金掠夺虫、巡游水母、脓蚤、巴氏藤壶、蛆虫、洞穴藤蔓、硅酸盐采集虫、飞翼蝠鲼、六翼拟蜉）在左栏条目与详情标题加「被动」徽标，悬停可看有益 / 中立分类；蛆虫页的「终结一击 / 死亡毒云」实为岩浆核心 / 放射性禁区变体的死亡效果，已从基础蛆虫移除并改记入「特殊」行</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C24）：生物数据面板新增「护甲」行，照维基信息框 Armor 行逐部位给出护甲强度 / 护甲基础生命 / 未破甲承伤倍率（29 种有护甲数据的生物），维基未记录的显示「维基暂无」；数据管线补抓 armorBaseHealth 并改为逐部位解析（armorParts，^ 分隔逐位对齐部位）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C23）：雷鸣蜂巢 / 枯树蜂窝页的「虫群」伤害（4 近战 / 3 近战）实际属于蜂群，改归雷鸣蜂群 / 枯树蜂群，两个蜂巢伤害行显示「无」；枯树蜂窝补齐基础生命 400（引擎 ENE_BoughWasp_Nest_Medium 与维基一致），两只蜂群基础生命 10 经 pak 引擎与维基双源核对</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C22）：维基把「科洛克喷射 / 范围弹射」列在科洛克王草页，实际喷吐的是新芽——攻击伤害改归科洛克新芽（科洛克喷射 10 动能 / 范围弹射 5 毒性），王草伤害行显示「无」</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">删除「撤离手册」板块（D-R18）：撤离手册页与 16 篇章节、章节模板与样式、顶栏与页脚入口、搜索索引里的章节条目、精选词条里的章节卡一并移除；站点只保留图鉴词条与交互图鉴</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴（D-C21）：伤害行空态由「维基暂无」改「无」——维基未记录攻击数值即不会攻击（悬停 title 给非可见解释）；「生物数据」面板新增「特殊」行，典狱长取维基 Combat 正文的孢子释放器机制（独立字段，不与图鉴描述重复），刀锋异虫取 pak 官方名「刀锋斩击」，无资料生物不生成该行</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴难度挡位对齐官方维基风险维度（D-C20）：按钮分三组「常规 1–5 + 突变 5+/5++ ｜ 深潜 3.5 ｜ 精英深潜 4.5/5.5」；新增风险 5+ 两挡——pak 无独立难度资产，按官方突变器在危5 基础上合成（DMI_PlayerVulnerability 伤害 ×1.5/×2.0，DMI_ToughEnemies 大型敌人抗性 ×1.5/×1.75、二级另加普通敌人 ×1.33，与维基 Difficulty Scaling 表逐项一致，冰霜伤害仍恒基准）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴信息重构（D-C19）：删除「本档全局倍率」面板，难度档只体现在敌人自身数值——有效生命与逐攻击实时伤害（基础伤害 × 当前档敌人伤害倍率，冰霜伤害恒基准值）；「风险 1–5」与「深潜 3.5/4.5/5.5」合并为单行难度挡位并补全 aria-label；引擎数据 / 部位数值 / 伤害抗性三块合并为唯一「生物数据」面板，新增攻击名称、伤害数值与伤害类型逐条展示（数据来自官方维基 Creature Attack 模板，88 种全量解析）</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">新增特长交互图鉴（perks.html）：主动 / 被动特长全 31 个条目化，逐条对官方维基核证的作用机制与逐级数值表（D-P4 站规例外：特长页允许逐级数值小表）；特长点 / 槽位 / 层级 / 精通收进系统速览板，能力侧重四条线单独成节；旧 ref/perks.html 改跳转壳；特长图标 32 张取自官方维基并补录 9 条官方译名</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴补齐官方维基收录的全部生物（共 13 科 88 种）：移除维基未收录的 KADOC INKER；矿化战士 / 矿化禁卫异虫改挂维基 Glyphid Ebonite 词条并换图（近战 -40% / 0%）；新增强弩无畏异虫、哨卫异虫、异虫幼虫、纳多赛特水母卵 / 幼体、雷鸣蜂群、枯树蜂群、科洛克新芽 / 治疗荚实、洞穴藤蔓、飞石 11 种；双生无畏异虫按官方名分列重斧 / 强弩无畏异虫</span></li><li><span class="updates__date">2026-12-21</span><span class="updates__text">生物图鉴：速射酸虫补上官方维基（Glyphid Menace）模型图与词条链接，主视觉不再用本地渲染图兜底；其维基抗性表为空，面板显示「无伤害抗性或易伤」</span></li><li><span class="updates__date">2026-12-20</span><span class="updates__text">生物图鉴改版：主视觉换成官方维基（deeprockgalactic.wiki.gg）的模型图，并新增「伤害抗性」面板（火焰 / 冰霜 / 爆炸 / 电击 / 近战 / 辐射 / 毒性 / 腐蚀 / 穿透 / 范围伤害，正值为抗性、负值为易伤）；移除主视觉的「横幅 / 渲染图」切换与「总览」页签；维基未收录的 4 种第七赛季新生物暂用本地离线渲染图与空抗性</span></li><li><span class="updates__date">2026-12-20</span><span class="updates__text">生物图鉴新增风险等级选择：风险 1–5、深潜 3.5 / 4.5 / 5.5 与 1–4 人可切换，按游戏 DFC 难度资产实时折算有效生命（基础生命 × 敌抗性倍率）和本档全局倍率；补齐 29 种生物的基础生命（66/78 有引擎数值）</span></li><li><span class="updates__date">2026-12-19</span><span class="updates__text">生物图鉴主视觉可切换：默认游戏内图鉴横幅，右上角可切到游戏模型离线渲染图（1200×900，78 种全收录，选择记在本地）</span></li><li><span class="updates__date">2026-12-19</span><span class="updates__text">新增生物图鉴（creature-bestiary.html）：还原游戏内矿工手册 · 生物——左栏按科浏览、右栏图鉴信息卡（科属/类型/攻击/特殊/护甲/弱点）与攻防速三条，附引擎基础数值；收录矿工手册全部 13 个科属 78 种生物（异虫科 25、异虫蝇科 6、纳多赛特科 3、丘罗那科 2、纳亚卡科 1、雷鸣科 2、科洛克科 1、自动机械 1、其他 16、强敌科技 9、噬岩体 8、核生兽 1、异骼科 3）；「生物」入口改指新页，旧机制长文收进「总览」页签</span></li><li><span class="updates__date">2026-12-16</span><span class="updates__text">武器加点台全量开放：21 把武器的初始数值、5 层改装与全部超频改由游戏本体 pak 数据生成（官方中文名与描述），逐级选择实时结算</span></li><li><span class="updates__date">2026-12-15</span><span class="updates__text">彻底重构：仿游戏菜单 IA + 游戏 UI 还原风；新增武器加点台（GK2 数据已核证）与词条 HUD 面板；撤离手册降级为次级板块，清单进度系统移除</span></li><li><span class="updates__date">2026-12-15</span><span class="updates__text">呈现参照 wiki.gg 调整（D-R13）：去斜切/扫描线/终端腔装饰，词条页改为导语 + 右侧信息栏 + 底线式小节，加点台新增 GK2 初始数据表，文案改百科体（游戏内表现/使用建议）</span></li><li><span class="updates__date">2026-12-15</span><span class="updates__text">接入游戏图标：图鉴页新增「图标速览」板，分类导航卡改用游戏内图标</span></li><li><span class="updates__date">2026-12-15</span><span class="updates__text">全站改版为百科形态：新增全站搜索、热门词条、分类导航、参考资料与更新信息</span></li><li><span class="updates__date">2026-12-12</span><span class="updates__text">新增游戏图标资料库 gameimage（站外资料，不参与构建）</span></li><li><span class="updates__date">2026-12-10</span><span class="updates__text">首版上线：16 章手册 + 6 类图鉴</span></li></ul>
+  </div>
+</article>
+</main>
+</div>
+<footer class="foot">
+  <p>非官方粉丝作品 · 内容基线 第七赛季：应急预案（2026） · 最近更新 2026-12-22 · 与 Ghost Ship Games 无关；游戏图标仅作解说用途，版权归 Ghost Ship Games 所有。</p>
+  <p class="foot__links"><a href="about.html">关于与参考资料</a><span aria-hidden="true">·</span><a href="search.html">全站搜索</a><span aria-hidden="true">·</span><a href="weapon-bench.html">武器</a><span aria-hidden="true">·</span><a href="creature-bestiary.html">生物图鉴</a></p>
+</footer>
+<script src="assets/js/nav.js" defer></script>
+
+</body>
+</html>

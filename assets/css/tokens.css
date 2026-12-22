@@ -1,0 +1,55 @@
+/* ======================================================================
+   2026-12-15 彻底重构 · 设计令牌
+   方向：游戏 UI 还原风（D-R3）——还原 DRG 装备界面的斜切按钮、
+   六边形母题、扫描线与橙/金选中态。
+   配色：V5「布矿宣言」（2026-12-15 用户选定）——
+   深棕黑底 + 安全橙主色 + 沙金数据色，工业警示牌味道。
+   ====================================================================== */
+:root{
+  color-scheme:dark;
+
+  /* —— 底色：深棕黑，矿井深处/工业设备面板 —— */
+  --bg0:#100D09;          /* 页面最底 */
+  --bg1:#181410;          /* 大区块底 */
+  --panel:#221C15;        /* 面板 */
+  --panel-2:#2F261C;      /* 面板亮档 */
+  --panel-3:#3E3223;      /* 面板最亮档（选中底） */
+  --frame:#54452E;        /* 细框线 */
+  --frame-hi:#9A7D45;     /* 高亮框线（hover/选中） */
+
+  /* —— 文字 —— */
+  --text:#F5EDDE;
+  --muted:#BBAE94;
+  --dim:#827459;
+
+  /* —— 信号色：橙=选中/主操作，沙金=数据/机制，绿/红=增减益，金=稀有 —— */
+  --orange:#FF9A2A;
+  --orange-2:#FFC061;
+  --cyan:#D9C87A;         /* 语义沿用旧名，值已是沙金（改全站引用代价大，见 D-R3 备注） */
+  --cyan-2:#F0E6B0;
+  --good:#A8C85C;
+  --bad:#FF5A3C;
+  --gold:#FFC94D;
+
+  /* —— 字体：Impact 承担游戏感标题（数字/英文），中文用雅黑重字重 —— */
+  --font-display:Impact,"Arial Narrow","Microsoft YaHei",sans-serif;
+  --font-body:"Microsoft YaHei","PingFang SC",sans-serif;
+  --font-mono:Consolas,"Courier New",monospace;
+
+  /* —— 形状语言：斜切按钮 / 六边形芯片 / 直角面板 —— */
+  --skew:-12deg;          /* 斜切按钮角度（DRG 菜单按钮） */
+  --hex: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+
+  /* —— 层级阴影 —— */
+  --shadow-1:0 2px 10px rgba(0,0,0,.45);
+  --shadow-2:0 6px 24px rgba(8,5,2,.6);
+  --glow-o:0 0 14px rgba(255,154,42,.28);
+  --glow-c:0 0 14px rgba(217,200,122,.22);
+
+  /* —— 动效 —— */
+  --fast:140ms;
+  --ease:cubic-bezier(.2,.7,.25,1);
+  --scan:repeating-linear-gradient(0deg,rgba(240,230,176,.03) 0 1px,transparent 1px 3px);
+  --hexgrid:radial-gradient(circle at center,rgba(255,154,42,.05) 1.2px,transparent 1.4px);
+  --shell:1280px;
+}

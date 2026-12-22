@@ -1,0 +1,132 @@
+/* ======================================================================
+   伤害和buff（damage-and-buffs.html，D-DB1～D-DB16）
+   版式复用 resources.css 的左栏 + 右栏板件（.rs / .rslist / .rsitem / .rsmain / .rm-*），
+   本文件补：组内小节、无图标占位、长文正文、相关生物 / 来源 chips、风险 × 人数缩放面板。
+   ====================================================================== */
+
+.db .rslist{max-height:min(80vh,780px)}
+@media (max-width:900px){.db .rslist{max-height:none}}
+
+/* —— 左栏：组内小节（四档伤害类型 / 三类状态效果） —— */
+.rsgroup__sub{display:flex;align-items:center;gap:7px;margin:8px 2px 6px;padding:0 10px;
+  font:600 11.5px/1.4 var(--font-body);letter-spacing:.08em;color:var(--muted)}
+.rsgroup__sub:first-child{margin-top:0}
+.rsgroup__sub::before{content:"";width:6px;height:6px;flex:none;background:var(--frame-hi);transform:rotate(45deg)}
+.rsgroup__sub--common::before{background:var(--orange)}
+.rsgroup__sub--uncommon::before{background:var(--cyan-2)}
+.rsgroup__sub--special::before{background:var(--gold)}
+.rsgroup__sub--other::before{background:#e0483a}
+.rsgroup__sub--elemental::before{background:#e0703a}
+.rsgroup__sub--control::before{background:var(--cyan-2)}
+.rsgroup__sub--player::before{background:var(--green-2)}
+.rsgroup__sub span{margin-left:auto;font:400 11px/1 var(--font-mono);color:var(--dim);letter-spacing:0}
+
+/* 无图标条目：六边形文字占位（与游戏 UI 图标同尺寸） */
+.rsitem__glyph{width:30px;height:30px;flex:none;display:grid;place-items:center;
+  font:700 13px/1 var(--font-body);color:var(--orange-2);
+  background:var(--panel-3);border:1px solid var(--frame-hi);
+  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.db-stage-glyph{width:72px;height:72px;flex:none;display:grid;place-items:center;
+  font:700 24px/1 var(--font-body);color:var(--orange-2);
+  background:var(--panel-3);border:1px solid var(--frame-hi);
+  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+
+/* —— 右栏：标签配色 —— */
+.rm-type.is-type{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
+.rm-type.is-mech{border-color:rgba(94,170,214,.55);color:var(--cyan-2)}
+.rm-type.is-status{border-color:rgba(168,200,92,.55);color:var(--green-2)}
+
+/* —— 长文正文 —— */
+.db-long{padding:10px 14px 12px;font:400 13.5px/1.85 var(--font-body);color:var(--text);overflow-wrap:anywhere}
+.db-long h3{margin:14px 0 6px;padding-left:9px;border-left:3px solid var(--orange);
+  font:700 14px/1.4 var(--font-body);letter-spacing:.05em;color:var(--orange-2)}
+.db-long h3:first-child{margin-top:2px}
+.db-long p{margin:0 0 8px}
+.db-long p:last-child{margin-bottom:0}
+.db-long ul,.db-long ol{margin:0 0 8px;padding:0 0 0 1.35em;display:flex;flex-direction:column;gap:3px}
+.db-long li::marker{color:var(--orange)}
+.db-long b{color:var(--gold);font-weight:700}
+.db-long table.db-tbl{width:100%;border-collapse:collapse;margin:4px 0 10px;
+  border:1px solid var(--frame);background:#15110c;font:400 12.5px/1.65 var(--font-body)}
+.db-long table.db-tbl th{padding:5px 8px;border-bottom:1px solid var(--frame);background:var(--panel);
+  text-align:left;font:700 11.5px/1.5 var(--font-body);letter-spacing:.04em;color:var(--orange-2);white-space:nowrap}
+.db-long table.db-tbl td{padding:5px 8px;border-bottom:1px dashed rgba(84,69,46,.45);vertical-align:top}
+.db-long table.db-tbl tr:last-child td{border-bottom:0}
+.db-long table.db-tbl td:not(:first-child){white-space:nowrap;font-family:var(--font-mono);font-size:12px}
+
+/* —— 相关生物 / 常见来源 chips —— */
+.db-rel{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.db-rel__cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.db-rel__cap span{margin-left:8px;font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+.db-rel__body{padding:8px 12px 10px;display:flex;flex-direction:column;gap:7px}
+.db-rel__line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.db-rel__lab{flex:none;font:600 12px/1.7 var(--font-body);color:var(--muted)}
+a.db-chip{display:inline-block;padding:1px 8px;border:1px solid var(--frame-hi);background:var(--panel);
+  font:600 11.5px/1.7 var(--font-body);color:var(--text);white-space:nowrap;
+  transition:border-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+a.db-chip:hover{border-color:var(--orange);color:var(--orange-2)}
+a.db-chip--res{border-color:rgba(224,72,58,.45);color:#ffb3a8}
+a.db-chip--weak{border-color:rgba(168,200,92,.5);color:var(--green-2)}
+a.db-chip--stateful{border-color:rgba(246,205,5,.45);color:var(--gold)}
+a.db-chip--src{border-color:rgba(94,170,214,.45);color:var(--cyan-2)}
+.db-rel__none{margin:0;font:400 12.5px/1.7 var(--font-body);color:var(--dim)}
+
+/* —— 风险等级 × 人数缩放面板 —— */
+.db-scale{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.db-cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.db-cap span{margin-left:8px;font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+.db-pick{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 12px;border-bottom:1px dashed rgba(84,69,46,.5)}
+.db-pick__row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.db-pick__lab{flex:none;font:600 12px/1.6 var(--font-body);color:var(--muted);margin-right:2px}
+.db-pick button{min-width:34px;padding:3px 9px;border:1px solid var(--frame-hi);background:var(--panel);
+  color:var(--text);font:700 12.5px/1.6 var(--font-mono);cursor:pointer;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.db-pick button:hover{border-color:var(--orange);color:var(--orange-2)}
+.db-pick button.is-on{border-color:var(--orange);background:linear-gradient(180deg,#5a2a12,#3d2114);
+  color:var(--orange-2);box-shadow:inset 0 -2px 0 var(--orange)}
+.db-pick button:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+.db-pick__sep{flex:none;width:1px;align-self:stretch;background:var(--frame);margin:0 2px}
+.db-scale__out{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;padding:10px 12px 4px}
+.db-val{border:1px solid var(--frame);background:var(--panel);padding:7px 9px 8px}
+.db-val__lab{display:block;font:400 11px/1.4 var(--font-body);color:var(--dim)}
+.db-val__num{display:block;margin-top:2px;font:700 18px/1.25 var(--font-mono);color:var(--gold);letter-spacing:.01em}
+.db-val--dmg .db-val__num{color:var(--orange-2)}
+.db-val--res .db-val__num{color:var(--cyan-2)}
+.db-scale__hint{margin:0;padding:4px 12px 10px;font:400 12px/1.7 var(--font-body);color:var(--dim)}
+.db-mut{margin:0 12px 12px;border:1px solid var(--frame);background:#100d09;padding:9px 12px 11px}
+.db-mut h4{margin:0 0 4px;font:700 13px/1.4 var(--font-body);letter-spacing:.04em;color:var(--orange-2)}
+.db-mut h4 span{margin-left:6px;font:400 11px/1.2 var(--font-mono);color:var(--dim);letter-spacing:.02em}
+.db-mut > p{margin:0 0 8px;font:400 12.5px/1.75 var(--font-body);color:var(--muted)}
+.db-mut__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.db-mut__tbl{border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.db-mut__tbl p{margin:0;padding:6px 10px;border-bottom:1px solid var(--frame);
+  font:700 12px/1.3 var(--font-body);color:var(--text)}
+.db-mut__tbl p span{margin-left:6px;font:400 10.5px/1.2 var(--font-mono);color:var(--dim)}
+.db-mut__tbl table{width:100%;border-collapse:collapse}
+.db-mut__tbl th,.db-mut__tbl td{padding:4px 9px;border-bottom:1px dashed rgba(84,69,46,.45);
+  font:400 12px/1.6 var(--font-body);color:var(--text);text-align:left}
+.db-mut__tbl th{font-weight:600;color:var(--dim);font-size:11px}
+.db-mut__tbl tr:last-child td{border-bottom:0}
+.db-mut__tbl td:first-child{color:var(--muted);white-space:nowrap}
+.db-mut__tbl td:not(:first-child){font-family:var(--font-mono);color:var(--gold);white-space:nowrap}
+
+/* —— 响应式 —— */
+@media (max-width:900px){
+  .rsgroup__sub{margin:0;padding:0 6px}
+}
+@media (max-width:560px){
+  .rm-title{padding:8px 12px}
+  .rm-stage{margin:10px 12px 0;padding:10px 12px}
+  .db-rel,.db-scale{margin:10px 12px 0}
+  .rm-src{margin:8px 12px 0}
+  .db-long{padding:8px 12px 10px}
+  .db-long table.db-tbl{display:block;overflow-x:auto}
+  .db-scale__out{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .db-mut{margin:0 10px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .db-pick button,a.db-chip{transition:none}
+}

@@ -1,0 +1,105 @@
+/* ======================================================================
+   任务图鉴（missions.html，D-MS1～D-MS10）
+   版式复用 resources.css 的左栏 + 右栏板件（.rs / .rslist / .rsitem / .rsmain / .rm-*），
+   本文件只补任务页特有部件：组内小节、加成角标、配额面板、危险加成小表。
+   ====================================================================== */
+
+.ms .rslist{max-height:min(80vh,780px)}
+@media (max-width:900px){.ms .rslist{max-height:none}}
+
+/* —— 左栏：突变器组内小节（警告 / 异常） —— */
+.rsgroup__sub{display:flex;align-items:center;gap:7px;margin:8px 2px 6px;padding:0 10px;
+  font:600 11.5px/1.4 var(--font-body);letter-spacing:.08em;color:var(--muted)}
+.rsgroup__sub:first-child{margin-top:0}
+.rsgroup__sub::before{content:"";width:6px;height:6px;flex:none;background:var(--frame-hi);transform:rotate(45deg)}
+.rsgroup__sub--warn::before{background:#e0483a}
+.rsgroup__sub--anom::before{background:var(--gold)}
+.rsgroup__sub span{margin-left:auto;font:400 11px/1 var(--font-mono);color:var(--dim)}
+
+/* 左栏条目：警告加成角标 */
+.rsitem .msbonus{margin-left:auto;flex:none;padding:1px 6px;border:1px solid rgba(224,72,58,.5);
+  background:rgba(224,72,58,.08);font:700 11px/1.5 var(--font-mono);color:#ff8274;letter-spacing:.02em}
+.rsitem .msbonus--anom{border-color:rgba(246,205,5,.38);background:rgba(246,205,5,.05);color:var(--gold)}
+.rsitem.is-on .msbonus{border-color:rgba(255,154,42,.65);color:var(--orange-2);background:rgba(255,154,42,.1)}
+
+/* —— 右栏：类型标签补充（警告 / 异常） —— */
+.rm-type.is-warn{border-color:rgba(224,72,58,.6);color:#ff8274}
+.rm-type.is-anom{border-color:rgba(246,205,5,.5);color:var(--gold)}
+
+/* —— 主目标步骤 —— */
+.mm-steps{margin:0;padding:0 0 0 1.35em;display:flex;flex-direction:column;gap:2px}
+.mm-steps li{padding-left:2px}
+.mm-steps li::marker{color:var(--orange);font:700 12.5px/1.9 var(--font-mono)}
+
+/* —— 配额面板（选长度 + 复杂度 → 配额与收益） —— */
+.mm-quota{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.mm-cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.mm-cap span{margin-left:8px;font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+.mm-pick{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 12px;border-bottom:1px dashed rgba(84,69,46,.5)}
+.mm-pick__row{display:flex;align-items:center;gap:6px}
+.mm-pick__lab{flex:none;font:600 12px/1.6 var(--font-body);color:var(--muted);margin-right:2px}
+.mm-pick button{min-width:34px;padding:3px 10px;border:1px solid var(--frame-hi);background:var(--panel);
+  color:var(--text);font:700 13px/1.6 var(--font-mono);cursor:pointer;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.mm-pick button:hover:not(:disabled){border-color:var(--orange);color:var(--orange-2)}
+.mm-pick button.is-on{border-color:var(--orange);background:linear-gradient(180deg,#5a2a12,#3d2114);
+  color:var(--orange-2);box-shadow:inset 0 -2px 0 var(--orange)}
+.mm-pick button:disabled{opacity:.3;cursor:not-allowed}
+.mm-pick button:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+.mm-quota__out{padding:10px 12px 11px}
+.mm-quota__obj{margin:0 0 8px;font:700 17px/1.45 var(--font-body);letter-spacing:.02em;color:var(--gold)}
+.mm-quota__chips{display:flex;flex-wrap:wrap;gap:6px}
+.mm-quota__none{margin:0;font:400 13px/1.7 var(--font-body);color:var(--muted)}
+.mm-note{margin:0;padding:0 12px 10px;font:400 12px/1.7 var(--font-body);color:var(--dim)}
+.mm-note--wide{margin:10px 18px 0;padding:0}
+
+/* —— 次要目标 chips —— */
+.mm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px 11px}
+
+/* —— 突变器 / 随机事件 / 季节事件正文 —— */
+.mm-detail{margin:0;padding:9px 12px 11px;font:400 13.5px/1.85 var(--font-body);color:var(--text)}
+.mm-facts{margin:0;padding:8px 12px 11px 28px;display:flex;flex-direction:column;gap:5px;
+  font:400 13.5px/1.8 var(--font-body);color:var(--text)}
+.mm-facts li::marker{color:var(--orange)}
+
+/* —— 危险加成面板（服务端渲染注入） —— */
+.mm-doc{padding:2px 18px 6px}
+.mm-haz{padding:12px 0 0}
+.mm-haz__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.mm-tbl{border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.mm-tbl__cap{margin:0;padding:7px 10px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.08em;color:var(--orange-2)}
+.mm-tbl__cap span{margin-left:6px;font:400 11px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+.mm-tbl table{width:100%;border-collapse:collapse}
+.mm-tbl td{padding:5px 10px;border-bottom:1px dashed rgba(84,69,46,.45);
+  font:400 13px/1.6 var(--font-body);color:var(--text)}
+.mm-tbl tr:last-child td{border-bottom:0}
+.mm-tbl td:first-child{color:var(--muted);white-space:nowrap}
+.mm-tbl td:last-child{text-align:right;font:700 13px/1.6 var(--font-mono);color:var(--gold);white-space:nowrap}
+.mm-tbl td small{display:block;font:400 11px/1.4 var(--font-body);color:var(--dim)}
+.mm-haz__sec{margin-top:10px;border:1px solid var(--frame);background:#15110c;padding:9px 12px 11px}
+.mm-haz__sec h3{margin:0 0 4px;font:700 13px/1.4 var(--font-body);letter-spacing:.04em;color:var(--orange-2)}
+.mm-haz__sec h3 span{margin-left:6px;font:400 11px/1.2 var(--font-mono);color:var(--dim);letter-spacing:.02em}
+.mm-haz__sec p{margin:0 0 6px;font:400 12.5px/1.75 var(--font-body);color:var(--muted)}
+.mm-haz__plus{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mm-haz__plus .chip b{font-family:var(--font-mono);color:var(--gold)}
+.mm-haz__plus .chip small{margin-left:4px;font:400 11px/1.4 var(--font-mono);color:var(--dim)}
+.mm-haz__notes{margin:10px 0 0;padding:0 0 0 1.3em;display:flex;flex-direction:column;gap:5px;
+  font:400 13px/1.8 var(--font-body);color:var(--text)}
+.mm-haz__notes li::marker{color:var(--orange)}
+
+/* —— 响应式 —— */
+@media (max-width:900px){
+  .rsgroup__sub{margin:0;padding:0 6px}
+  .mm-quota{margin:10px 12px 0}
+}
+@media (max-width:560px){
+  .mm-quota{margin:10px 12px 0}
+  .mm-doc{padding:2px 12px 6px}
+  .mm-note--wide{margin:10px 12px 0}
+  .mm-quota__obj{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mm-pick button{transition:none}
+}

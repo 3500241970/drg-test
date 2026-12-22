@@ -1,0 +1,66 @@
+/* ======================================================================
+   Wiki 式长文正文（任务图鉴 / 地形和资源图鉴共用，D-MS11 / D-TR9）
+   数据里的 body 是受信任的 HTML 片段，包在 .wl 容器里渲染：
+   h3 / h4 / p / ul / ol / b / a / .wl-quote / .wl-fig / .wl-figrow / .wl-tbl / .wl-note
+   ====================================================================== */
+.wl{margin:12px 18px 0;padding:12px 16px 6px;border:1px solid var(--frame);background:#15110c;
+  font:400 13.5px/1.85 var(--font-body);color:var(--text);overflow-wrap:anywhere}
+.wl > :first-child{margin-top:0}
+.wl > :last-child{margin-bottom:0}
+.wl h3{margin:18px 0 7px;padding-left:9px;border-left:3px solid var(--orange);
+  font:700 14.5px/1.4 var(--font-body);letter-spacing:.05em;color:var(--orange-2)}
+.wl h4{margin:13px 0 5px;font:700 13px/1.5 var(--font-body);letter-spacing:.04em;color:var(--gold)}
+.wl p{margin:0 0 9px}
+.wl b,.wl strong{color:var(--gold);font-weight:700}
+.wl a{color:var(--cyan-2);border-bottom:1px dotted rgba(94,170,214,.5)}
+.wl a:hover{border-bottom-color:var(--cyan-2)}
+.wl ul,.wl ol{margin:0 0 10px;padding:0 0 0 1.35em;display:flex;flex-direction:column;gap:4px}
+.wl li::marker{color:var(--orange)}
+.wl li > ul{margin-top:4px}
+
+/* 台词块（任务控制中心） */
+.wl-quote{margin:8px 0 12px;padding:9px 12px 8px;border-left:3px solid var(--frame-hi);
+  background:#0f0c08;font:400 13.5px/1.8 var(--font-body);color:var(--text)}
+.wl-quote p{margin:0}
+.wl-quote cite{display:block;margin-top:4px;font:600 11.5px/1.4 var(--font-body);font-style:normal;
+  letter-spacing:.06em;color:var(--dim)}
+.wl-quote cite::before{content:"— "}
+
+/* 配图与图注：小尺寸图（512 横幅 / 330 图标）按原始宽度居中，不放大糊掉 */
+.wl-fig{margin:10px 0 14px;border:1px solid var(--frame);background:#0c0a07;padding:6px}
+.wl-fig img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto}
+.wl-fig figcaption{margin-top:6px;font:400 12px/1.6 var(--font-body);color:var(--dim)}
+.wl-fig--right{float:right;width:min(46%,320px);margin:4px 0 10px 14px}
+.wl-fig--right img{width:100%}
+.wl-figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 14px}
+.wl-figrow .wl-fig{margin:0;display:flex;flex-direction:column}
+.wl-figrow .wl-fig img{width:100%;flex:1;object-fit:cover}
+.wl::after{content:"";display:block;clear:both}
+
+/* 生态区主视觉（预览图） */
+.wl-hero{margin:12px 18px 0;border:1px solid var(--frame);background:#0c0a07;padding:6px}
+.wl-hero img{display:block;width:100%;height:auto}
+.wl-hero figcaption{margin-top:6px;font:400 12px/1.6 var(--font-body);color:var(--dim)}
+
+/* 表格 */
+.wl-tbl-wrap{margin:4px 0 12px;border:1px solid var(--frame);background:#0f0c08;overflow-x:auto}
+.wl-tbl{width:100%;border-collapse:collapse;font:400 12.5px/1.65 var(--font-body)}
+.wl-tbl caption{caption-side:top;padding:6px 10px;text-align:left;font:600 12px/1.4 var(--font-body);
+  letter-spacing:.05em;color:var(--dim)}
+.wl-tbl th{padding:6px 10px;border-bottom:1px solid var(--frame);background:var(--panel);
+  text-align:left;font:700 11.5px/1.5 var(--font-body);letter-spacing:.04em;color:var(--orange-2);white-space:nowrap}
+.wl-tbl td{padding:6px 10px;border-bottom:1px dashed rgba(84,69,46,.45);vertical-align:top}
+.wl-tbl tr:last-child td{border-bottom:0}
+.wl-tbl td:first-child{color:var(--muted)}
+.wl-tbl--num td:not(:first-child){font-family:var(--font-mono);font-size:12px;color:var(--gold);white-space:nowrap}
+
+/* 提示条 */
+.wl-note{margin:8px 0 12px;padding:8px 11px;border:1px solid var(--frame);border-left:3px solid var(--orange);
+  background:#0f0c08;font:400 12.5px/1.75 var(--font-body);color:var(--muted)}
+.wl-note b{color:var(--orange-2)}
+
+@media (max-width:560px){
+  .wl{margin:10px 12px 0;padding:10px 12px 4px}
+  .wl-hero{margin:10px 12px 0}
+  .wl-fig--right{float:none;width:auto;margin:10px 0 14px}
+}

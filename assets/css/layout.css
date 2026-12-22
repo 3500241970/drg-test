@@ -1,0 +1,216 @@
+/* ======================================================================
+   layout.css · 站点骨架（2026-12-15 重构版）
+   顶栏 = 游戏菜单条（斜切按钮）；主区单栏；页脚 = 终端状态条。
+   ====================================================================== */
+
+/* —— 顶栏：游戏菜单条 —— */
+.gmenu{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  height:56px;
+  padding:0 18px;
+  background:rgba(16,13,9,.92);
+  border-bottom:1px solid var(--frame);
+  box-shadow:0 4px 18px rgba(8,5,2,.55);
+  backdrop-filter:blur(8px);
+}
+
+/* 顶栏左上角面包屑：wiki 平标签（站名兼首页段 → 图鉴 → 当前页，均可点击） */
+.crumbs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  font-family:var(--font-body);
+  font-size:14px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.crumb{
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-decoration:none;
+  transition:color var(--fast) var(--ease);
+}
+.crumb:hover{color:var(--cyan-2)}
+.crumb--home{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--text);
+}
+.crumb--home:hover{color:var(--orange-2)}
+.crumb__sub{color:var(--muted);font-weight:400;letter-spacing:.04em}
+.crumb__sep{
+  color:var(--dim);
+  font-family:var(--font-mono);
+  font-size:12px;
+  user-select:none;
+}
+.crumb--cur{color:var(--orange-2);font-weight:700}
+.crumb--cur:hover{color:var(--orange)}
+
+/* 菜单标签：wiki 式平标签（2026-12-15 D-R13，弃斜切） */
+.gtabs{display:flex;gap:6px;margin-left:8px;align-items:center}
+.gtab{
+  position:relative;
+  flex:none;
+  white-space:nowrap;
+  padding:6px 16px;
+  border:1px solid transparent;
+  font-family:var(--font-body);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--muted);
+  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.gtab:hover{color:var(--text);background:rgba(217,200,122,.08);border-color:var(--frame)}
+.gtab.is-on{
+  color:#180C00;
+  background:var(--orange);
+  border-color:var(--orange-2);
+  box-shadow:var(--glow-o);
+}
+.gtab--minor{font-size:12.5px;font-weight:400;color:var(--dim)}
+.gtab--minor:hover{color:var(--cyan-2)}
+
+.gmenu__right{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* 顶栏搜索 */
+.topsearch{
+  display:flex;
+  align-items:stretch;
+  height:34px;
+  border:1px solid var(--frame);
+  background:rgba(34,28,21,.8);
+}
+.topsearch:focus-within{border-color:var(--cyan);box-shadow:var(--glow-c)}
+.topsearch__label{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.topsearch__input{
+  width:200px;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+  font-size:13px;
+  padding:0 12px;
+}
+.topsearch__input:focus{outline:none}
+.topsearch__input::placeholder{color:var(--dim)}
+.topsearch__btn{
+  border:0;
+  border-left:1px solid var(--frame);
+  background:var(--panel-2);
+  color:var(--muted);
+  font-family:var(--font-body);
+  font-size:12px;
+  padding:0 12px;
+  cursor:pointer;
+}
+.topsearch__btn:hover{color:var(--text);background:var(--panel-3)}
+.topsearch__go{display:none}
+
+/* 主区：单栏容器 */
+.shell{max-width:var(--shell);margin:0 auto;position:relative;z-index:1}
+.main{padding:34px 40px 90px;min-width:0}
+.main > *:first-child{margin-top:0}
+
+/* —— 页脚：终端状态条 —— */
+.foot{
+  max-width:var(--shell);
+  margin:0 auto;
+  padding:22px 20px 40px;
+  border-top:1px solid var(--frame);
+  color:var(--dim);
+  font-size:12px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.foot p{margin:0}
+.foot__links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  margin-top:6px;
+}
+.foot__links a{color:var(--muted)}
+.foot__links a:hover{color:var(--cyan-2)}
+
+/* —— 移动端 —— */
+/* 顶栏 9 个栏目 + 搜索框在 1180px 以下放不下，提前收成「搜索」入口 */
+@media (max-width:1180px){
+  .topsearch{display:none}
+  .topsearch__go{
+    display:inline-flex;
+    align-items:center;
+    white-space:nowrap;
+    padding:5px 11px;
+    border:1px solid var(--frame);
+    background:var(--panel);
+    color:var(--text);
+    font-size:12.5px;
+  }
+  .topsearch__go:hover{border-color:var(--cyan);color:var(--cyan-2)}
+}
+@media (max-width:1080px){
+  .gtab{padding:5px 12px;font-size:13px}
+}
+@media (max-width:900px){
+  .main{padding:24px 18px 70px}
+}
+@media (max-width:760px){
+  .gtabs{
+    position:fixed;
+    top:56px;left:0;right:0;
+    z-index:19;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    margin:0;
+    padding:10px 14px 16px;
+    background:rgba(16,13,9,.98);
+    border-bottom:1px solid var(--frame);
+    box-shadow:0 18px 40px rgba(8,5,2,.6);
+    transform:translateY(-110%);
+    transition:transform .18s var(--ease);
+  }
+  body.is-drawer-open .gtabs{transform:none}
+  .gtab{border:1px solid var(--frame);margin-top:6px}
+  .gtab--minor{color:var(--muted)}
+}
+@media (max-width:640px){
+  .gmenu{gap:10px;padding:0 12px}
+  .crumbs{gap:6px;font-size:12.5px}
+  .crumb--home{font-size:13.5px}
+  .crumb__sep{font-size:11px}
+}
+@media (max-width:480px){
+  .crumb__sub{display:none}
+}
+@media (max-width:320px){
+  .main{padding:20px 14px 64px}
+  .crumbs{gap:5px;font-size:12px}
+  .crumb--home{font-size:12.5px}
+}
+
+/* 抽屉按钮（小屏） */
+.drawer-btn{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 11px;
+  border:1px solid var(--frame);
+  background:var(--panel);
+  color:var(--text);
+  font-size:12.5px;
+  font-family:var(--font-body);
+  cursor:pointer;
+}
+.drawer-btn:hover{border-color:var(--cyan);color:var(--cyan-2)}
+@media (min-width:761px){.drawer-btn{display:none}}

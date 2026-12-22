@@ -1,0 +1,50 @@
+/* ======================================================================
+   太空钻台交互图鉴（spacerig.html，D-SR1～D-SR6）
+   左栏按总览 + 七大分区列设施条目；右栏设施速览 + Wiki 式长文
+   ====================================================================== */
+.sr .rslist{max-height:min(82vh,820px)}
+.sr .rsgroup__head{border-left-color:var(--gold)}
+.sr .rsitem .rsitem__glyph{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--frame-hi);background:#0f0c08;
+  font:700 14px/1 var(--font-mono);color:var(--orange-2);
+}
+
+/* 分区角标配色 */
+.sr .rm-type.is-overview{border-color:rgba(217,200,122,.6);color:var(--gold)}
+.sr .rm-type.is-communal{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
+.sr .rm-type.is-equipment{border-color:rgba(94,170,214,.6);color:var(--cyan-2)}
+.sr .rm-type.is-mission{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
+.sr .rm-type.is-trade{border-color:rgba(217,200,122,.55);color:var(--gold)}
+.sr .rm-type.is-leisure{border-color:rgba(168,200,92,.55);color:var(--green-2)}
+.sr .rm-type.is-deepdive{border-color:rgba(94,170,214,.55);color:var(--cyan-2)}
+.sr .rm-type.is-misc{border-color:rgba(168,200,92,.45);color:var(--muted)}
+
+/* 设施速览：标签列宽一点，容纳「首次晋升」等四字标签 */
+.sr .sr-facts .rm-row dt{width:5em}
+.sr .sr-facts .rm-row dd{font-size:13px;line-height:1.75}
+
+/* 无图标条目的六边形字牌 */
+.sr .sr-stage-glyph{
+  width:72px;height:72px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--frame-hi);
+  background:radial-gradient(circle at 50% 40%,#2a1e12,#0c0a07 72%);
+  font:700 26px/1 var(--font-body);color:var(--orange-2);letter-spacing:.02em;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
+}
+
+/* 正文小调整 */
+.sr .wl{margin-top:12px}
+.sr .wl code{
+  font:600 12px/1.5 var(--font-mono);color:var(--gold);
+  background:#0f0c08;border:1px solid var(--frame);padding:0 4px;
+}
+.sr .wl .wl-tbl td:first-child{white-space:nowrap}
+
+@media (max-width:900px){
+  .sr .rslist{max-height:none}
+}
+@media (max-width:560px){
+  .sr .sr-facts .rm-row dt{width:4.5em}
+  .sr .sr-stage-glyph{width:56px;height:56px;font-size:22px}
+}

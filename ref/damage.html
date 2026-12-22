@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伤害和buff · 深岩银河 · 中文百科</title>
+<meta name="description" content="伤害类型、伤害计算主线与状态效果：19 种伤害类型、7 条伤害机制、17 条状态效果，都在伤害和buff图鉴。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body class="page-ref">
+<a class="skip" href="#main">跳到正文</a>
+<header class="gmenu">
+  <nav class="crumbs" aria-label="面包屑"><a class="crumb crumb--home" href="../index.html">深岩银河<span class="crumb__sub"> · 中文百科</span></a><span class="crumb__sep" aria-hidden="true">/</span><a class="crumb" href="../ref/index.html">图鉴</a><span class="crumb__sep" aria-hidden="true">/</span><a class="crumb crumb--cur" href="../ref/damage.html" aria-current="page">伤害和buff</a></nav>
+  <nav class="gtabs" id="gtabs" aria-label="站点栏目"><a class="gtab" href="../creature-bestiary.html"><span>生物</span></a><a class="gtab" href="../weapon-bench.html"><span>武器</span></a><a class="gtab" href="../terrain-and-resources.html"><span>地形和资源</span></a><a class="gtab" href="../missions.html"><span>任务</span></a><a class="gtab" href="../perks.html"><span>特长</span></a><a class="gtab" href="../damage-and-buffs.html"><span>伤害和buff</span></a><a class="gtab" href="../spacerig.html"><span>太空钻台</span></a><a class="gtab" href="../roles.html"><span>职业</span></a><a class="gtab gtab--minor" href="../about.html"><span>关于</span></a></nav>
+  <div class="gmenu__right">
+    <form class="topsearch" role="search" action="../search.html" method="get">
+      <label class="topsearch__label" for="topsearch-q">搜索词条</label>
+      <input class="topsearch__input" type="search" id="topsearch-q" name="q"
+             placeholder="搜索词条…" autocomplete="off">
+      <button class="topsearch__btn" type="submit">搜索</button>
+    </form>
+    <a class="topsearch__go" href="../search.html" aria-label="进入全站搜索">搜索</a>
+    <button class="drawer-btn" type="button" data-drawer aria-expanded="false" aria-controls="gtabs">菜单</button>
+  </div>
+</header>
+<div class="shell">
+  <main class="main" id="main"><header class="doc__head">
+  <p class="kicker">伤害和buff</p>
+  <h1>伤害和buff</h1>
+  <p class="doc__sum">伤害类型、伤害计算主线与状态效果：19 种伤害类型、7 条伤害机制、17 条状态效果，都在伤害和buff图鉴。</p>
+</header>
+<div class="entry">
+  <article class="doc">
+    <p class="doc__sum">打虫之前先弄懂两件事：伤害按什么类型、什么规则结算，以及状态效果怎么挂、挂上之后发生什么。完整的 19 种伤害类型、7 条伤害机制、17 条状态效果与风险 × 人数缩放面板，见交互式<a href="../damage-and-buffs.html">伤害和buff图鉴</a>。</p>
+
+<h2 id="type">伤害类型</h2>
+<p>伤害分四档：常见 9 种（动能、近战、爆炸、火焰、冰霜、电击、毒性、辐射、无类型）、罕见 4 种（穿透、腐蚀、裂解、内部）、特殊 4 种（坠落、窒息、糖毒、纳米）、其他 2 种（岩痘感染、荆棘）。矮人武器与敌人都能用的只有前两档。</p>
+
+<h2 id="calc">伤害怎么算</h2>
+<p>一次命中先看伤害类型抗性，再乘材料与护甲倍率：打护甲按部位倍率吸收或削减，打弱点按弱点倍率增伤，打被冰冻的目标按 ×3 结算（无畏异虫为 ×2.67）。混合伤害按类型分别吃抗性。</p>
+<p>范围伤害、持续伤害与喷射伤害通常吃不到弱点与冰冻加成；持续伤害也不交互护甲。风险等级与人数同时缩放敌人伤害、友军伤害、环境伤害与敌人的有效生命倍率，具体数值在交互页的缩放面板里选。</p>
+
+<h2 id="status">状态效果</h2>
+<p>状态效果按机制分三类：元素与持续伤害（燃烧、冰冻、温度骤变、腐蚀、辐射、中毒、神经毒素、电击）、控制与减益（击晕、恐惧、信息素、黏液、蛛网）、玩家侧与增益（窒息、岩痘感染、狂战士、护盾链接）。</p>
+<p>点燃与冰冻都靠温度：热量把温度推过点燃阈值就会燃烧，冷量把温度压到冻结阈值就会冻住；温度骤变则在冷热交替时造成 200 点裂解伤害。</p>
+
+<div class="callout callout--mech">
+<p><strong>游戏内表现：</strong>敌人血条旁会显示状态图标；武器改装面板里的「弱点击晕几率」与「弱点击晕时长」只对弱点命中生效。</p>
+<p><strong>实际机制：</strong>伤害类型决定吃哪种抗性；材料标记决定能不能吃弱点、护甲与冰冻倍率；状态效果按各自间隔跳伤或改行为，数值逐条写在伤害和buff图鉴里。</p>
+<p><strong>使用建议：</strong>开打前先查目标抗性；打重甲绕弱点或换类型；冰住之后换直接伤害收尾；风险 5+ 的突变器倍率只作参考，别和面板数值硬叠。</p>
+</div>
+
+    
+    <section class="ref-chapters">
+      <h2>相关词条</h2>
+      <ul class="ref-chapters__list"><li><a href="monsters.html">生物</a></li><li><a href="weapons.html">武器</a></li><li><a href="terrain.html">地形和资源</a></li><li><a href="missions.html">任务</a></li><li><a href="perks.html">特长</a></li><li><a href="spacerig.html">太空钻台</a></li><li><a href="roles.html">职业</a></li></ul>
+    </section>
+    <section class="ref-chapters">
+      <h2>参考资料与更新信息</h2>
+      <ul class="ref-sources"><li><a href="https://deeprockgalactic.wiki.gg/wiki/Damage" target="_blank" rel="noopener">Damage（伤害） ↗</a></li><li><a href="https://deeprockgalactic.wiki.gg/" target="_blank" rel="noopener">官方维基总览 ↗</a></li><li><a href="https://deeprockgalactic.wiki.gg/wiki/Update_History" target="_blank" rel="noopener">官方更新历史 ↗</a></li></ul>
+      <p class="wiki-note">机制与数值如与游戏内表现不一致，以游戏内为准；改动会记入更新记录。</p>
+    </section>
+  </article>
+  <aside class="hud" aria-label="词条信息">
+    <div class="hud__slot">
+      <span class="hud__icon"><img src="../assets/img/cat-damage.png" alt=""></span>
+      <span class="hud__who"><b>伤害和buff</b><span>伤害和buff</span></span>
+    </div>
+    <div class="hud__sec">
+      <p class="hud__cap">基本信息</p>
+      <div class="hud__stats">
+        <span class="hud__stat">内容基线<i>第七赛季：应急预案（2026）</i></span>
+        <span class="hud__stat">最近更新<i>2026-12-22</i></span>
+        <span class="hud__stat">小节<i>3</i></span>
+      </div>
+    </div>
+    <div class="hud__sec">
+      <p class="hud__cap">本页目录</p>
+      <ul class="hud__list" data-toc><li><a href="#type">伤害类型</a></li><li><a href="#calc">伤害怎么算</a></li><li><a href="#status">状态效果</a></li></ul>
+    </div>
+    <div class="hud__sec">
+      <p class="hud__cap">速查要点</p>
+      <ul class="hud__keys"><li>打不动某只虫时，先查它的伤害类型抗性，再决定换武器还是换类型。</li><li>护甲打碎前按倍率吸伤，绕开甲片打弱点通常比硬破甲快。</li><li>点燃与冰冻靠的是热量与冷量，不是火焰或冰霜伤害本身。</li><li>冰冻的 ×3 增伤只作用于直接伤害，持续伤害与范围伤害吃不到。</li><li>风险等级和人数同时缩放双方伤害，5+ 突变器只列分项、不做叠加计算。</li></ul>
+    </div>
+  </aside>
+</div>
+<nav class="pnxt" aria-label="图鉴翻页"><a class="pnxt__link pnxt__link--prev" href="perks.html"><span>上一类</span><strong>特长</strong></a><a class="pnxt__link pnxt__link--next" href="spacerig.html"><span>下一类</span><strong>太空钻台</strong></a></nav>
+</main>
+</div>
+<footer class="foot">
+  <p>非官方粉丝作品 · 内容基线 第七赛季：应急预案（2026） · 最近更新 2026-12-22 · 与 Ghost Ship Games 无关；游戏图标仅作解说用途，版权归 Ghost Ship Games 所有。</p>
+  <p class="foot__links"><a href="../about.html">关于与参考资料</a><span aria-hidden="true">·</span><a href="../search.html">全站搜索</a><span aria-hidden="true">·</span><a href="../weapon-bench.html">武器</a><span aria-hidden="true">·</span><a href="../creature-bestiary.html">生物图鉴</a></p>
+</footer>
+<script src="../assets/js/nav.js" defer></script>
+
+</body>
+</html>

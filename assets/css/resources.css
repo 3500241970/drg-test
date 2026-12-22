@@ -1,0 +1,156 @@
+/* ======================================================================
+   地形和资源图鉴（terrain-and-resources.html，D-TR1～D-TR7）
+   左栏：地形机制 / 生态区速览 钉顶 + 四组资源条目；右栏：详情
+   版式沿用特长图鉴（perks.css）的板件语言
+   ====================================================================== */
+
+.rs{max-width:var(--shell);margin:18px auto 0}
+@media (min-width:1240px){.rs{margin-left:0}}
+
+/* —— 主体两栏 —— */
+.rs-grid{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px;
+  transition:grid-template-columns calc(var(--fast)*1.5) var(--ease)}
+.rs-grid.is-collapsed{grid-template-columns:minmax(34px,34px) minmax(0,1fr)}
+.rs-grid > *{min-width:0}
+
+/* —— 左栏列表（展开态 sticky 按钮 + 可淡出的列表体）—— */
+.rslist{background:var(--bg1);border:1px solid var(--frame);padding:8px 8px 10px;
+  max-height:640px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--frame-hi) transparent}
+.rslist::-webkit-scrollbar{width:8px}
+.rslist::-webkit-scrollbar-thumb{background:var(--frame);border-radius:4px}
+.rslist__body{min-width:0;transition:opacity var(--fast) var(--ease)}
+/* 展开时等轨道先展开再淡入；收起时立即淡出 */
+.rs-grid:not(.is-collapsed) .rslist__body{transition-delay:calc(var(--fast)*1.2)}
+/* 收起态：内容留在 DOM 只淡出（不 display:none → 不塌陷、不闪烁），锁宽防重排 */
+.rs-grid.is-collapsed .rslist{position:relative;overflow:hidden;padding:0}
+.rs-grid.is-collapsed .rslist__body{width:230px;opacity:0;pointer-events:none;transition-delay:0s}
+.rsgroup + .rsgroup{margin-top:10px}
+.rsgroup__head{display:flex;align-items:center;gap:8px;margin:2px 2px 8px;padding:6px 10px;
+  font:700 15px/1.2 var(--font-body);letter-spacing:.04em;color:var(--text);
+  background:linear-gradient(90deg,var(--panel-3),rgba(62,50,35,0));border-left:3px solid var(--orange)}
+.rsgroup__head span{font:400 12px/1 var(--font-mono);color:var(--dim);margin-left:auto}
+.rsgroup__desc{margin:-4px 2px 8px;padding:0 10px;font:400 11.5px/1.6 var(--font-body);color:var(--dim)}
+.rsitems{display:flex;flex-direction:column;gap:6px}
+
+.rsitem{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;min-height:48px;
+  background:linear-gradient(90deg,#3a1c12 0%,#2a1710 55%,var(--panel) 100%);
+  border:1px solid #5a3220;color:var(--text);cursor:pointer;text-align:left;
+  transition:border-color var(--fast) var(--ease),background var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.rsitem img{width:30px;height:30px;object-fit:contain;flex:none;display:block}
+.rsitem .rsitem__ico{width:30px;height:30px;flex:none;display:grid;place-items:center;color:var(--orange-2)}
+.rsitem .rsitem__ico svg{width:20px;height:20px}
+.rsitem .rsitem__name{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rsitem .rsitem__name b{font:700 14px/1.3 var(--font-body);letter-spacing:.02em;white-space:nowrap}
+.rsitem .rsitem__name small{font:400 11px/1.2 var(--font-mono);color:var(--dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsitem:hover{border-color:var(--frame-hi)}
+.rsitem:active{transform:translateY(1px)}
+.rsitem:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+.rsitem.is-on{border-color:var(--orange);background:linear-gradient(90deg,#5a2a12 0%,#3d2114 55%,var(--panel-2) 100%);
+  box-shadow:inset 3px 0 0 var(--orange)}
+.rsitem.is-on b{color:var(--orange-2)}
+
+/* —— 右栏主区 —— */
+.rsmain{background:var(--bg1);border:1px solid var(--frame);min-height:520px;padding:0 0 14px;min-width:0;overflow:hidden}
+.rm-title{margin:0;padding:10px 18px;background:#0c0a07;border-bottom:1px solid var(--frame);
+  display:flex;align-items:center;gap:12px}
+.rm-title h2{margin:0;font:700 clamp(1.15rem,2.2vw,1.5rem)/1.3 var(--font-body);letter-spacing:.03em;color:var(--text)}
+.rm-title h2 span{color:var(--muted);font-weight:600;font-size:.7em;margin-right:.45em;letter-spacing:.08em}
+.rm-type{margin-left:auto;flex:none;padding:2px 10px;border:1px solid var(--frame-hi);background:var(--panel);
+  font:700 12px/1.6 var(--font-body);letter-spacing:.1em;color:var(--text)}
+.rm-type.is-basic{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
+.rm-type.is-smelting{border-color:rgba(217,200,122,.55);color:var(--gold)}
+.rm-type.is-hops{border-color:rgba(168,200,92,.55);color:var(--green-2)}
+.rm-type.is-special{border-color:rgba(94,170,214,.55);color:var(--cyan-2)}
+
+/* 条目头：图标 + 摘要 */
+.rm-stage{display:flex;align-items:center;gap:18px;margin:14px 18px 0;padding:12px 16px;
+  border:1px solid var(--frame);background:radial-gradient(ellipse at 12% 50%,rgba(255,154,42,.09) 0%,rgba(34,28,21,.5) 55%,rgba(12,10,7,.92) 100%)}
+.rm-stage img{width:72px;height:72px;object-fit:contain;flex:none;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));user-select:none;-webkit-user-drag:none}
+.rm-stage .rm-stage__ico{width:72px;height:72px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--frame);background:#0f0c08;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.rm-stage .rm-stage__ico svg{width:40px;height:40px}
+.rm-sum{min-width:0}
+.rm-sum p{margin:0;font:400 14.5px/1.85 var(--font-body);color:var(--text);overflow-wrap:anywhere}
+
+/* 信息行 */
+.rm-info{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.rm-info__cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.rm-info__cap span{font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+dl.rm-rows{margin:0;padding:4px 0}
+.rm-row{display:flex;gap:10px;padding:5px 12px;border-bottom:1px dashed rgba(84,69,46,.5)}
+.rm-row:last-child{border-bottom:0}
+.rm-row dt{flex:none;width:3.5em;font:600 12.5px/1.9 var(--font-body);color:var(--muted);white-space:nowrap}
+.rm-row dd{margin:0;min-width:0;font:400 13.5px/1.8 var(--font-body);color:var(--text);overflow-wrap:anywhere}
+
+/* 关键数字 */
+.rm-num{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.rm-num__cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.rm-num__cap span{font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+dl.rm-numlist{margin:0;padding:4px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rm-numlist > div{padding:6px 12px;border-bottom:1px dashed rgba(84,69,46,.5)}
+.rm-numlist > div:last-child{border-bottom:0}
+.rm-numlist dt{font:400 11.5px/1.4 var(--font-body);color:var(--dim)}
+.rm-numlist dd{margin:0;font:700 14px/1.5 var(--font-mono);color:var(--gold)}
+.rm-numlist dd small{display:block;font:400 11.5px/1.5 var(--font-body);color:var(--dim)}
+
+/* 富集生态区 chips */
+.rm-biomes{margin:12px 18px 0;border:1px solid var(--frame);background:#15110c;overflow:hidden}
+.rm-biomes__cap{margin:0;padding:7px 12px;border-bottom:1px solid var(--frame);
+  font:700 12.5px/1.2 var(--font-body);letter-spacing:.1em;color:var(--orange-2)}
+.rm-biomes__cap span{font:400 11.5px/1.2 var(--font-body);letter-spacing:0;color:var(--dim)}
+.rm-biomes__body{padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.rm-biomes__line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rm-biomes__lab{flex:none;font:600 12px/1.6 var(--font-body);color:var(--muted)}
+.chip{display:inline-block;padding:1px 8px;border:1px solid var(--frame-hi);background:var(--panel);
+  font:600 11.5px/1.7 var(--font-body);color:var(--text);white-space:nowrap}
+.chip--rich{border-color:rgba(255,154,42,.55);color:var(--orange-2)}
+.chip--poor{border-color:rgba(84,69,46,.8);color:var(--muted)}
+
+.rm-src{margin:10px 18px 0;font:400 12px/1.6 var(--font-body);color:var(--dim)}
+.rm-src a{color:var(--muted);border-bottom:1px dotted var(--frame-hi)}
+.rm-src a:hover{color:var(--orange-2)}
+
+/* —— 文档型详情（地形机制 / 生态区速览） —— */
+.rm-doc{padding:6px 18px 4px}
+.rm-doc .doc{max-width:none}
+.rm-doc .doc h2{margin-top:18px}
+.rsv-biome{margin:0 0 14px;border:1px solid var(--frame);background:#15110c;padding:8px 12px 10px}
+.rsv-biome h3{margin:0 0 4px;font:700 14.5px/1.3 var(--font-body);letter-spacing:.04em;color:var(--text)}
+.rsv-biome h3 span{margin-left:.5em;font:400 11px/1.2 var(--font-mono);color:var(--dim);letter-spacing:.02em}
+.rsv-biome__haz{margin:0 0 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.rsv-biome__haz .rm-biomes__lab{font:600 11.5px/1.6 var(--font-body);color:var(--muted)}
+.rsv-biome > p:last-child{margin:0;font:400 13px/1.8 var(--font-body);color:var(--text)}
+.rsv-note{margin:0 0 14px;font:400 12.5px/1.8 var(--font-body);color:var(--muted)}
+
+.rsnote{max-width:var(--shell);margin:12px 0 0;font:400 12.5px/1.7 var(--font-body);color:var(--dim)}
+
+/* —— 响应式 —— */
+@media (max-width:900px){
+  .rs-grid,.rs-grid.is-collapsed{grid-template-columns:minmax(0,1fr)}
+  /* 窄屏左栏是横向滚动条，折叠控件隐藏；即便偏好为收起也强制完整展开 */
+  .rs-grid.is-collapsed .rslist{position:static;overflow-x:auto;overflow-y:hidden;max-height:none;padding:8px}
+  .rs-grid.is-collapsed .rslist__body{width:auto;opacity:1;pointer-events:auto}
+  .rs-grid.is-collapsed .railtoggle{display:none}
+  .rslist{display:flex;gap:8px;max-height:none;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px}
+  .rsgroup{display:flex;gap:8px;align-items:center;flex:none}
+  .rsgroup + .rsgroup{margin-top:0;padding-left:8px;border-left:1px solid var(--frame)}
+  .rsgroup__head{flex:none;margin:0}
+  .rsgroup__desc{display:none}
+  .rsitems{flex-direction:row}
+  .rsitem{flex:none;width:auto;min-height:44px}
+  .rm-stage{flex-wrap:wrap}
+}
+@media (max-width:560px){
+  .rm-title{padding:8px 12px}
+  .rm-stage{margin:10px 12px 0;padding:10px 12px}
+  .rm-info,.rm-num,.rm-biomes{margin:10px 12px 0}
+  .rm-src{margin:8px 12px 0}
+  .rm-doc{padding:6px 12px 4px}
+  dl.rm-numlist{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .rsitem,.rs-grid,.rslist__body{transition:none}
+}

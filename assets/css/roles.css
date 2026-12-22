@@ -1,0 +1,84 @@
+/* ======================================================================
+   职业交互图鉴（roles.html，D-RL1～D-RL7）
+   左栏总览 + 四职业；右栏职业速览、专属装备 chips 与 Wiki 式长文
+   版式沿用 resources.css 的 .rs / .rm-* 与 wiki-body.css 的 .wl
+   ====================================================================== */
+.rl .rslist{max-height:min(82vh,820px)}
+.rl .rsgroup__head{border-left-color:var(--gold)}
+
+/* 职业强调色：侦察兵蓝 / 工程师橙 / 钻机手金 / 枪手绿 */
+.rl .is-overview{--cls:#D9C87A}
+.rl .is-scout{--cls:#5EAAF2}
+.rl .is-engineer{--cls:#FF9A2A}
+.rl .is-driller{--cls:#FFC94D}
+.rl .is-gunner{--cls:#A8C85C}
+
+/* 左栏条目：立绘缩略图 + 职业强调色 */
+.rl .rsitem img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.rl .rsitem:hover{border-color:var(--cls,var(--frame-hi))}
+.rl .rsitem.is-on{border-color:var(--cls,var(--orange));box-shadow:inset 3px 0 0 var(--cls,var(--orange))}
+.rl .rsitem.is-on b{color:var(--cls,var(--orange-2))}
+
+/* 标题角标：按职业着色 */
+.rl .rm-type.is-overview{border-color:rgba(217,200,122,.6);color:var(--gold)}
+.rl .rm-type.is-scout{border-color:rgba(94,170,242,.65);color:#8FC4F7}
+.rl .rm-type.is-engineer{border-color:rgba(255,154,42,.65);color:var(--orange-2)}
+.rl .rm-type.is-driller{border-color:rgba(255,201,77,.65);color:var(--gold)}
+.rl .rm-type.is-gunner{border-color:rgba(168,200,92,.65);color:var(--good)}
+
+/* 条目头：立绘 + 台词 + 摘要 */
+.rl .rl-stage{align-items:center;gap:18px;padding:14px 16px;border-left:3px solid var(--cls,var(--gold))}
+.rl .rl-portrait{
+  position:relative;width:128px;height:128px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--frame);border-bottom:3px solid var(--cls,var(--gold));
+  background:radial-gradient(circle at 50% 38%,#2a1e12,#0c0a07 74%);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
+}
+.rl .rl-portrait::before{
+  content:"";position:absolute;inset:0;background:var(--hexgrid);opacity:.55;pointer-events:none;
+}
+.rl .rl-portrait img{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
+  user-select:none;-webkit-user-drag:none;
+}
+.rl .rl-quote{
+  margin:0 0 6px;font:600 13px/1.55 var(--font-mono);letter-spacing:.01em;
+  color:var(--cls,var(--gold));
+}
+.rl .rl-quote::before{content:"“"}
+.rl .rl-quote::after{content:"”"}
+
+/* 专属装备 chips */
+.rl .rl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 18px 0}
+.rl .rl-chip{
+  display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;
+  border:1px solid var(--frame-hi);background:#15110c;
+  font:600 12.5px/1.6 var(--font-body);color:var(--text);
+}
+.rl .rl-chip i{font-style:normal;font-weight:400;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.rl .rl-chip b{font-weight:700;color:var(--cls,var(--orange-2))}
+
+/* 职业速览 */
+.rl .rl-facts .rm-row dt{width:4.5em}
+.rl .rl-facts .rm-row dd{font-size:13px;line-height:1.75}
+
+/* 正文小调整 */
+.rl .wl{margin-top:12px}
+.rl .wl code{
+  font:600 12px/1.5 var(--font-mono);color:var(--gold);
+  background:#0f0c08;border:1px solid var(--frame);padding:0 4px;
+}
+.rl .wl .wl-tbl td:first-child{white-space:nowrap}
+
+@media (max-width:900px){
+  .rl .rslist{max-height:none}
+}
+@media (max-width:560px){
+  .rl .rl-stage{padding:10px 12px}
+  .rl .rl-portrait{width:88px;height:88px}
+  .rl .rl-chips{margin:10px 12px 0}
+  .rl .rl-facts .rm-row dt{width:4em}
+}
+@media (prefers-reduced-motion:reduce){
+  .rl .rsitem{transition:none}
+}
