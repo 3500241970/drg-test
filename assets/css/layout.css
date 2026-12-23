@@ -3,6 +3,9 @@
    顶栏 = 游戏菜单条（斜切按钮）；主区单栏；页脚 = 终端状态条。
    ====================================================================== */
 
+/* 粘性顶栏高 56px：非特长页的页内锚点 / 深链落点让开顶栏（特长页自管 scroll-margin） */
+body:not(.page-perks) [id]{scroll-margin-top:64px}
+
 /* —— 顶栏：游戏菜单条 —— */
 .gmenu{
   position:sticky;
@@ -13,10 +16,16 @@
   gap:14px;
   height:56px;
   padding:0 18px;
-  background:rgba(16,13,9,.92);
-  border-bottom:1px solid var(--frame);
-  box-shadow:0 4px 18px rgba(8,5,2,.55);
-  backdrop-filter:blur(8px);
+  background:linear-gradient(180deg,rgba(27,22,16,.96),rgba(13,10,7,.93));
+  border-bottom:1px solid rgba(154,125,69,.42);
+  box-shadow:0 10px 30px rgba(0,0,0,.42);
+  backdrop-filter:blur(10px);
+}
+/* 顶栏底缘光条：橙 → 沙金 → 橙（D-V5） */
+.gmenu::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,var(--orange) 0%,rgba(255,154,42,.45) 16%,rgba(217,200,122,.55) 50%,rgba(255,154,42,.45) 84%,var(--orange) 100%);
+  opacity:.75;pointer-events:none;
 }
 
 /* 顶栏左上角面包屑：wiki 平标签（站名兼首页段 → 图鉴 → 当前页，均可点击） */
@@ -25,11 +34,13 @@
   align-items:center;
   gap:8px;
   min-width:0;
+  overflow:hidden;
   font-family:var(--font-body);
   font-size:14px;
   line-height:1.2;
   white-space:nowrap;
 }
+.crumbs .crumb{overflow:hidden;text-overflow:ellipsis}
 .crumb{
   color:var(--muted);
   letter-spacing:.04em;
@@ -67,17 +78,27 @@
   font-weight:700;
   letter-spacing:.08em;
   color:var(--muted);
-  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease);
 }
-.gtab:hover{color:var(--text);background:rgba(217,200,122,.08);border-color:var(--frame)}
-.gtab.is-on{
-  color:#180C00;
+/* hover 橙色下划线（D-V5） */
+.gtab::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:1px;height:2px;
   background:var(--orange);
-  border-color:var(--orange-2);
-  box-shadow:var(--glow-o);
+  transform:scaleX(0);
+  transition:transform var(--fast) var(--ease);
 }
+.gtab:hover{color:var(--text);background:rgba(217,200,122,.07);border-color:rgba(154,125,69,.4)}
+.gtab:hover::after{transform:scaleX(1)}
+.gtab.is-on{
+  color:#1B1005;
+  background:var(--grad-orange);
+  border-color:rgba(255,212,148,.85);
+  box-shadow:0 0 0 1px rgba(255,154,42,.25),0 4px 16px rgba(255,154,42,.22),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.gtab.is-on::after{display:none}
 .gtab--minor{font-size:12.5px;font-weight:400;color:var(--dim)}
 .gtab--minor:hover{color:var(--cyan-2)}
+.gtab--minor::after{display:none}
 
 .gmenu__right{margin-left:auto;display:flex;align-items:center;gap:10px}
 
@@ -86,10 +107,12 @@
   display:flex;
   align-items:stretch;
   height:34px;
-  border:1px solid var(--frame);
-  background:rgba(34,28,21,.8);
+  border:1px solid rgba(154,125,69,.4);
+  background:rgba(10,8,6,.65);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+  transition:border-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease);
 }
-.topsearch:focus-within{border-color:var(--cyan);box-shadow:var(--glow-c)}
+.topsearch:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(217,200,122,.12),inset 0 1px 2px rgba(0,0,0,.4)}
 .topsearch__label{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .topsearch__input{
   width:200px;
@@ -104,15 +127,16 @@
 .topsearch__input::placeholder{color:var(--dim)}
 .topsearch__btn{
   border:0;
-  border-left:1px solid var(--frame);
-  background:var(--panel-2);
+  border-left:1px solid rgba(154,125,69,.4);
+  background:linear-gradient(180deg,#32281D,#241D15);
   color:var(--muted);
   font-family:var(--font-body);
   font-size:12px;
   padding:0 12px;
   cursor:pointer;
+  transition:color var(--fast) var(--ease),background var(--fast) var(--ease);
 }
-.topsearch__btn:hover{color:var(--text);background:var(--panel-3)}
+.topsearch__btn:hover{color:var(--text);background:linear-gradient(180deg,#3E3224,#2C2319)}
 .topsearch__go{display:none}
 
 /* 主区：单栏容器 */
@@ -125,12 +149,15 @@
   max-width:var(--shell);
   margin:0 auto;
   padding:22px 20px 40px;
-  border-top:1px solid var(--frame);
   color:var(--dim);
   font-size:12px;
   text-align:center;
   position:relative;
   z-index:1;
+}
+.foot::before{
+  content:"";position:absolute;left:22px;right:22px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(154,125,69,.45) 16%,rgba(217,200,122,.55) 50%,rgba(154,125,69,.45) 84%,transparent);
 }
 .foot p{margin:0}
 .foot__links{
@@ -144,8 +171,8 @@
 .foot__links a:hover{color:var(--cyan-2)}
 
 /* —— 移动端 —— */
-/* 顶栏 9 个栏目 + 搜索框在 1180px 以下放不下，提前收成「搜索」入口 */
-@media (max-width:1180px){
+/* 顶栏栏目 + 搜索框在 1280px 以下放不下：搜索收成按钮，面包屑副题隐藏（D-C29） */
+@media (max-width:1280px){
   .topsearch{display:none}
   .topsearch__go{
     display:inline-flex;
@@ -158,14 +185,13 @@
     font-size:12.5px;
   }
   .topsearch__go:hover{border-color:var(--cyan);color:var(--cyan-2)}
-}
-@media (max-width:1080px){
-  .gtab{padding:5px 12px;font-size:13px}
+  .crumb__sub{display:none}
 }
 @media (max-width:900px){
   .main{padding:24px 18px 70px}
 }
-@media (max-width:760px){
+/* 1080px 以下栏目横排仍会与面包屑挤压重叠，统一收成抽屉（D-C29） */
+@media (max-width:1080px){
   .gtabs{
     position:fixed;
     top:56px;left:0;right:0;
@@ -175,14 +201,14 @@
     gap:0;
     margin:0;
     padding:10px 14px 16px;
-    background:rgba(16,13,9,.98);
+    background:linear-gradient(180deg,rgba(22,18,13,.99),rgba(13,10,7,.99));
     border-bottom:1px solid var(--frame);
     box-shadow:0 18px 40px rgba(8,5,2,.6);
     transform:translateY(-110%);
     transition:transform .18s var(--ease);
   }
   body.is-drawer-open .gtabs{transform:none}
-  .gtab{border:1px solid var(--frame);margin-top:6px}
+  .gtab{border:1px solid var(--frame);margin-top:6px;padding:9px 14px;font-size:14px}
   .gtab--minor{color:var(--muted)}
 }
 @media (max-width:640px){
@@ -213,4 +239,116 @@
   cursor:pointer;
 }
 .drawer-btn:hover{border-color:var(--cyan);color:var(--cyan-2)}
-@media (min-width:761px){.drawer-btn{display:none}}
+@media (min-width:1081px){.drawer-btn{display:none}}
+
+/* —— 全局页面留白收紧（让 15px 左栏与正文获得更宽视野） —— */
+.main{padding:24px 28px 72px}
+.topsearch__input{font-size:13.5px}
+.topsearch__btn{font-size:13px}
+@media (max-width:900px){.main{padding:20px 16px 56px}}
+@media (max-width:320px){.main{padding:20px 12px 56px}}
+
+/* ======================================================================
+   桌面端全局导航改左侧固定栏（2026-12-23 用户反馈：不要一直顶在上方）
+   ≤1080px 仍沿用原顶部条 + 抽屉，避免与各交互页移动左栏叠加。
+   ====================================================================== */
+@media (min-width:1081px){
+  :root{--gnav-w:212px}
+  body:not(.page-perks) [id]{scroll-margin-top:18px}
+
+  .gmenu{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:var(--gnav-w);
+    height:100vh;
+    height:100dvh;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+    padding:18px 12px 14px;
+    border-bottom:0;
+    border-right:1px solid rgba(154,125,69,.42);
+    box-shadow:10px 0 30px rgba(0,0,0,.32);
+    overflow-y:auto;
+    scrollbar-width:thin;
+    scrollbar-color:var(--frame) transparent;
+  }
+  .gmenu::after{
+    top:0;right:-1px;bottom:0;left:auto;width:1px;height:auto;
+    background:linear-gradient(180deg,var(--orange) 0%,rgba(255,154,42,.42) 14%,rgba(217,200,122,.5) 52%,rgba(255,154,42,.35) 86%,var(--orange) 100%);
+  }
+
+  .crumbs{flex:none;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal;padding:0 4px}
+  .crumbs .crumb{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crumb__sep{display:none}
+  .crumb--home{font-size:14.5px}
+  .crumbs a:not(.crumb--home){display:none}
+  .crumb--cur{font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+  .gtabs{flex:none;flex-direction:column;align-items:stretch;gap:4px;margin:0}
+  .gtab{padding:9px 12px;font-size:14px;text-align:left}
+  .gtab::after{left:0;right:auto;top:8px;bottom:8px;width:3px;height:auto;transform:scaleY(0)}
+  .gtab:hover::after,.gtab.is-on::after{transform:scaleY(1)}
+  .gtab.is-on::after{display:block;background:rgba(255,255,255,.55)}
+  .gtab--minor{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+
+  .gmenu__right{flex:none;margin-top:auto;flex-direction:column;align-items:stretch;gap:8px;padding-top:10px}
+  .topsearch{display:flex;width:100%;height:36px}
+  .topsearch__input{width:100%;min-width:0;flex:1 1 auto}
+  .topsearch__btn{flex:none;white-space:nowrap;padding:0 12px}
+  .topsearch__go{display:none}
+  .drawer-btn{display:none}
+
+  .shell{margin-left:var(--gnav-w);max-width:none}
+  .main{max-width:var(--shell);margin:0 auto}
+  .foot{margin-left:var(--gnav-w);max-width:calc(var(--shell) + 56px)}
+
+  /* 原按 56px 顶栏设置的粘性侧栏改为短留白 */
+  .hud,.bshow{top:18px}
+  .db-long h3{scroll-margin-top:18px}
+
+  body.page-perks{--gmenu-h:0px;--anchor-off:62px}
+}
+
+/* ======================================================================
+   D-HN5（2026-12-23）左侧导航选中态与首页一致（用户「左边的导航，都和首页一样」）
+   首页导航没有任何一块被高亮，内容页当前项却是一整块橙色实心按钮 + 亮边 + 外发光，
+   两侧看起来不是同一套导航。改为：当前项不再铺底色 / 描边 / 阴影，只留橙字 +
+   左缘 3px 橙色竖条（沿用本文件已有的 .gtab::after 竖条与首页分组标题的橙色竖条语言）。
+   ====================================================================== */
+@media (min-width:1081px){
+  .gtab.is-on{
+    color:var(--orange-2);
+    background:none;
+    border-color:transparent;
+    box-shadow:none;
+  }
+  .gtab.is-on::after{background:var(--orange);box-shadow:0 0 8px rgba(255,154,42,.45)}
+}
+
+/* ======================================================================
+   D-HN13（2026-12-24）100% 缩放下还原 110% 的观感（用户截图）
+   浏览器 110% 缩放 = 整页视觉放大 1.1 倍。桌面宽度（≥1189px，等价于缩放后
+   仍 ≥1081px 走左栏导航）直接给根元素 zoom:1.1，各页字号 / 间距 / 面板按同一
+   比例放大；100vh 类高度会被 zoom 再乘一次 1.1，这里除以 1.1 校正，避免左侧
+   导航底部搜索框和页面底部被裁掉。≤1188px 不缩放，保持移动抽屉与窄屏断点。
+   ====================================================================== */
+@media (min-width:1189px){
+  html{zoom:1.1}
+  body{min-height:calc(100vh / 1.1)}
+  .gmenu{height:calc(100vh / 1.1);height:calc(100dvh / 1.1)}
+}
+
+/* ======================================================================
+   D-HN15（2026-12-24）桌面左栏去底色，只保留右侧分隔边框。
+   窄屏抽屉仍需不透明背景，避免页面内容从菜单下透出。
+   ====================================================================== */
+@media (min-width:1081px){
+  .gmenu{
+    background:none;
+    border-right:1px solid rgba(190,164,112,.52);
+    box-shadow:none;
+    backdrop-filter:none;
+  }
+  .gmenu::after{display:none}
+}

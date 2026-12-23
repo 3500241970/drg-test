@@ -48,3 +48,35 @@
   .sr .sr-facts .rm-row dt{width:4.5em}
   .sr .sr-stage-glyph{width:56px;height:56px;font-size:22px}
 }
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：六边形字牌与速览板
+   ====================================================================== */
+.sr .sr-stage-glyph{
+  border-color:rgba(154,125,69,.55);
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,154,42,.22) 0%,rgba(255,154,42,.05) 58%,#12100C 82%);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.sr .sr-facts .rm-row dd{color:var(--text)}
+.sr .wl code{
+  font:600 12px/1.5 var(--font-mono);color:var(--gold);
+  background:#0f0c08;border:1px solid var(--frame);padding:0 4px;
+}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（太空钻台设施速览与正文）
+   ====================================================================== */
+.sr .sr-facts .rm-row dt{width:4.8em;font-size:14px}
+.sr .sr-facts .rm-row dd{font-size:14.5px;line-height:1.7}
+.sr .rmdual__side .sr-facts .rm-row dt{width:4.5em;font-size:13.5px}
+.sr .rmdual__side .sr-facts .rm-row dd{font-size:14px}
+.sr .wl code{font-size:13.5px}
+.sr .wl .wl-tbl td:first-child{white-space:normal}
+
+/* ======================================================================
+   D-HN12（2026-12-24）太空钻台页删除左侧目录，正文区通栏
+   顶部钻台分区图承担全部条目切换；下方只保留 rsmain 单栏
+   ====================================================================== */
+.sr .rs-grid,
+.sr .rs-grid.is-collapsed{grid-template-columns:minmax(0,1fr);gap:0}

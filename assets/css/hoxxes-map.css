@@ -1,0 +1,124 @@
+/* ======================================================================
+   霍克斯星交互地图（D-HM3～D-HM7）
+   地形页 #biome-map 与首页通栏卡共用；几何由 hoxxes-map.js 内联渲染。
+   ====================================================================== */
+
+.hxm{--hxm-orange:#ff9a2a;--hxm-ink:#f4ecd9;--hxm-line:rgba(214,196,158,.28)}
+.hxm__stage{position:relative;overflow:hidden;border:1px solid var(--frame);background:#07100d}
+.hxm__svg{display:block;width:100%;height:auto;max-height:560px;user-select:none;-webkit-user-drag:none}
+.hxm__bg{opacity:.9}
+.hxm-outline,.hxm-region{fill:none;stroke:var(--hxm-orange);stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.hxm-outline{stroke-width:8;opacity:.55;filter:drop-shadow(0 0 7px rgba(255,154,42,.38))}
+.hxm-region{stroke-width:5.5;opacity:.92;filter:drop-shadow(0 0 4px rgba(255,154,42,.35))}
+.hxm-zone{cursor:pointer;outline:none}
+.hxm-shape{fill:var(--hxc,#8a7654);fill-opacity:.18;stroke:var(--hxc,#8a7654);stroke-opacity:.72;
+  stroke-width:2;stroke-linejoin:round;transition:fill-opacity 140ms var(--ease),stroke-width 140ms var(--ease),stroke 140ms var(--ease)}
+.hxm-label{fill:var(--hxm-ink);font:800 31px/1 var(--font-body);letter-spacing:.04em;text-anchor:middle;
+  dominant-baseline:central;stroke:rgba(4,8,6,.92);stroke-width:7px;paint-order:stroke;pointer-events:none}
+.hxm-zone:hover .hxm-shape,.hxm-zone:focus-visible .hxm-shape,.hxm-zone.is-active .hxm-shape{
+  fill-opacity:.42;stroke:#ffc06a;stroke-opacity:1;stroke-width:3.6px}
+.hxm-zone:focus-visible .hxm-label{fill:#ffe1ad}
+.hxm-chips{display:none;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--frame);background:#0e0c08}
+.hxm-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--frame-hi);
+  background:#17120d;color:var(--text);font:700 13px/1.2 var(--font-body);text-decoration:none;cursor:pointer}
+.hxm-chip::before{content:"";width:8px;height:8px;background:var(--hxc);box-shadow:0 0 7px var(--hxc);flex:none}
+.hxm-chip:hover,.hxm-chip.is-active{border-color:var(--hxm-orange);color:var(--orange-2);background:#2a1d11}
+.hxm-chip:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+
+/* 地形页：地图 + 速览面板 */
+.hxm--guide{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:12px;margin:14px 18px 0;align-items:stretch}
+.hxm-panel{display:flex;flex-direction:column;border:1px solid var(--frame);
+  background:linear-gradient(160deg,rgba(48,34,20,.72),rgba(13,11,8,.96) 58%);padding:15px 15px 14px;min-width:0}
+.hxm-panel__kicker{margin:0 0 7px;font:700 11px/1.2 var(--font-mono);letter-spacing:.13em;color:var(--orange-2)}
+.hxm-panel h3{margin:0 0 8px;font:800 21px/1.25 var(--font-body);color:var(--text)}
+.hxm-panel h3 span{display:block;margin-top:3px;font:600 11px/1.3 var(--font-mono);letter-spacing:.08em;color:var(--muted)}
+.hxm-panel__sum{margin:0 0 12px;font:400 14px/1.75 var(--font-body);color:var(--text)}
+.hxm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hxm-tags span{padding:3px 8px;border:1px solid rgba(217,200,122,.32);background:rgba(217,200,122,.07);
+  font:700 12px/1.4 var(--font-body);color:var(--gold)}
+.hxm-facts{display:grid;gap:8px;margin:0 0 12px}
+.hxm-fact{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:8px 9px;border:1px solid var(--frame);background:rgba(8,7,5,.42)}
+.hxm-fact dt{font:700 12px/1.5 var(--font-body);color:var(--dim)}
+.hxm-fact dd{margin:0;font:700 13.5px/1.5 var(--font-body);color:var(--text)}
+.hxm-fact dd small{display:block;margin-top:2px;font:400 11.5px/1.5 var(--font-body);color:var(--muted)}
+.hxm-cta{margin-top:auto;display:block;text-align:center;padding:10px 12px;text-decoration:none;
+  font:800 14px/1.2 var(--font-body)}
+.hxm-panel__note{margin:10px 0 0;font:400 11.5px/1.65 var(--font-body);color:var(--dim)}
+.hxm-depth--deep{color:#ff9b73}
+.hxm-back{display:inline-flex;align-items:center;gap:6px;margin:10px 18px 0;padding:5px 10px;border:1px solid var(--frame-hi);
+  background:#17120d;color:var(--orange-2);font:700 12.5px/1.3 var(--font-body);text-decoration:none}
+.hxm-back:hover{border-color:var(--orange);background:#2a1d11}
+
+/* 首页通栏卡 */
+.hxh{position:relative;margin-top:16px;padding:16px 18px 14px;border:1px solid var(--frame-hi);
+  background:
+    radial-gradient(900px 360px at 72% -10%,rgba(43,104,82,.22),transparent 68%),
+    linear-gradient(135deg,#15130d 0%,#0b100d 58%,#090b08 100%);
+  overflow:hidden}
+.hxh__head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:12px}
+.hxh__kicker{margin:0 0 5px;font:700 11px/1.2 var(--font-mono);letter-spacing:.16em;color:var(--orange-2)}
+.hxh__title{margin:0;font:800 clamp(1.25rem,2.2vw,1.75rem)/1.25 var(--font-body);color:var(--text)}
+.hxh__desc{margin:7px 0 0;max-width:680px;font:400 13.5px/1.7 var(--font-body);color:var(--muted)}
+.hxh__cta{flex:none;white-space:nowrap}
+.hxh .hxm__stage{max-height:500px}
+.hxh .hxm__svg{max-height:500px}
+.hxh .hxm-label{font-size:30px}
+
+@media (max-width:980px){
+  .hxm--guide{grid-template-columns:1fr}
+  .hxm-panel{order:2}
+}
+@media (max-width:680px){
+  .hxm--guide{margin:12px 12px 0}
+  .hxm-chips{display:flex}
+  .hxm-label{display:none}
+  .hxm__svg,.hxh .hxm__svg{max-height:280px}
+  .hxh{padding:14px 12px 10px}
+  .hxh__head{flex-direction:column;align-items:flex-start;gap:10px}
+  .hxh__cta{width:100%;text-align:center}
+  .hxm-fact{grid-template-columns:68px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hxm-shape,.hxm-chip,.hxm-zone{transition:none!important}
+}
+
+/* ======================================================================
+   D-SRM｜地形页星图摘到顶部通栏（与太空钻台分区图同一版式位）。
+   原右栏条目 .hxm--guide 仍保留给首页通栏卡与测试选择器，这里只改外层容器。
+   ====================================================================== */
+.hxm-hero{max-width:var(--shell);margin:18px auto 0}
+@media (min-width:1240px){.hxm-hero{margin-left:0}}
+#biome-map{scroll-margin-top:8px}
+.hxm-hero__head{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.hxm-hero__head h2{margin:0;font:700 clamp(1.05rem,1.8vw,1.3rem)/1.3 var(--font-body);letter-spacing:.03em;color:var(--text)}
+.hxm-hero__head h2 span{margin-left:.5em;font:600 .72em/1.3 var(--font-mono);letter-spacing:.1em;color:var(--muted)}
+.hxm-hero .hxm--guide{margin:0;grid-template-columns:minmax(0,1fr) 300px}
+.hxm-hero .hxm__svg{max-height:620px}
+/* 顶部已有区块标题：侧栏默认态不再重复一大一小两行标题，只留说明与速览 */
+.hxm-hero .hxm-panel[data-hxm-default] .hxm-panel__kicker,
+.hxm-hero .hxm-panel[data-hxm-default] h3{display:none}
+@media (max-width:1080px){
+  .hxm-hero .hxm--guide{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .hxm-hero{margin-top:14px}
+  .hxm-hero__head h2 span{display:none}
+  .hxm-hero .hxm__svg{max-height:300px}
+}
+
+/* D-HN6 地形页顶部星图去外框并四边羽化，对齐首页 D-HN4 */
+.hxm-hero .hxm__stage{border:0;background:transparent}
+.hxm-hero .hxm__svg{
+  -webkit-mask-image:
+    linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%),
+    linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%),
+    linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
+  mask-composite:intersect;
+}
+.hxm-hero .hxm-panel{border:0;background:none}
+
+/* D-HN7 单层外框：地形页顶部星图区整体框住 */
+.hxm-hero .hxm--guide{border:1px solid rgba(154,125,69,.24);background:rgba(15,12,9,.42);padding:14px}

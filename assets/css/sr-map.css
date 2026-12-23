@@ -1,0 +1,141 @@
+/* ======================================================================
+   太空钻台分区图（spacerig.html 顶部，D-SRM）
+   矿工手册原图作为底图；五色分区 SVG 热区叠在图上；16 个设施点位是 HTML 按钮。
+   ====================================================================== */
+
+.srhero{max-width:var(--shell);margin:18px auto 0}
+@media (min-width:1240px){.srhero{margin-left:0}}
+#fac-map{scroll-margin-top:8px}
+.srhero__head{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.srhero__head h2{margin:0;font:700 clamp(1.05rem,1.8vw,1.3rem)/1.3 var(--font-body);letter-spacing:.03em;color:var(--text)}
+.srhero__head h2 span{margin-left:.5em;font:600 .72em/1.3 var(--font-mono);letter-spacing:.1em;color:var(--muted)}
+
+.srmap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch}
+.srmap__stage{position:relative;min-width:0;border:1px solid var(--frame);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#16130d 0%,#0a0906 72%)}
+.srm-bg{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.srm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.srm-zone{fill:var(--zc,#d8c8a8);fill-opacity:0;stroke:var(--zc,#d8c8a8);stroke-opacity:0;stroke-width:3;
+  stroke-linejoin:round;cursor:pointer;vector-effect:non-scaling-stroke;
+  transition:fill-opacity 130ms var(--ease),stroke-opacity 130ms var(--ease)}
+.srm-zone:hover,.srm-zone.is-hover{fill-opacity:.13;stroke-opacity:.85}
+.srm-zone.is-on{fill-opacity:.17;stroke-opacity:1;stroke-width:4}
+
+.srm-pins{position:absolute;inset:0;pointer-events:none}
+.srm-pin{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3vw,38px);height:clamp(24px,3vw,38px);
+  padding:0;border-radius:50%;border:2px solid #c58f3a;cursor:pointer;pointer-events:auto;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#2c2317,#0b0906 78%);
+  box-shadow:0 2px 8px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,220,160,.12);
+  transition:transform 120ms var(--ease),border-color 120ms var(--ease),box-shadow 120ms var(--ease)}
+.srm-pin img{width:74%;height:74%;object-fit:contain;display:block;pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.srm-pin:hover,.srm-pin:focus-visible,.srm-pin.is-active{
+  transform:translate(-50%,-50%) scale(1.16);border-color:#ffc061;z-index:3;
+  box-shadow:0 0 0 3px rgba(255,160,50,.22),0 4px 10px rgba(0,0,0,.7)}
+.srm-pin.is-lit{border-color:#ffc061}
+.srm-pin:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+
+/* —— 侧栏：分区图例 / 分区条目 / 点位速览 —— */
+.srmap__side{display:flex;flex-direction:column;min-width:0;border:1px solid var(--frame);
+  background:linear-gradient(160deg,rgba(48,34,20,.72),rgba(13,11,8,.96) 58%);padding:16px 16px 14px}
+.srm-panel__title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 19px/1.3 var(--font-body);color:var(--text)}
+.srm-panel__title span{margin-left:auto;font:600 11.5px/1.3 var(--font-mono);letter-spacing:.06em;color:var(--muted);text-align:right}
+.srm-dot{width:11px;height:11px;flex:none;background:var(--zc,#d8c8a8)}
+.srm-panel__sum{margin:0 0 12px;font:400 13.5px/1.7 var(--font-body);color:var(--muted)}
+
+.srm-legend{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.srm-leg{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--frame);
+  background:rgba(10,9,7,.55);color:var(--text);cursor:pointer;text-align:left;
+  font:700 14px/1.3 var(--font-body);transition:border-color 130ms var(--ease),background 130ms var(--ease)}
+.srm-leg i{width:12px;height:12px;flex:none;background:var(--zc,#d8c8a8);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.srm-leg small{margin-left:auto;font:400 12px/1 var(--font-mono);color:var(--muted)}
+.srm-leg:hover,.srm-leg:focus-visible{border-color:var(--zc,var(--frame-hi));background:rgba(255,255,255,.05)}
+.srm-leg:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+
+.srm-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.srm-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:1px solid var(--frame);
+  background:rgba(10,9,7,.55);color:var(--text);text-align:left;cursor:pointer;
+  transition:border-color 130ms var(--ease),background 130ms var(--ease)}
+.srm-item img{width:30px;height:30px;object-fit:contain;flex:none}
+.srm-glyph{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--frame-hi);
+  background:#0f0c08;font:700 14px/1 var(--font-mono);color:var(--orange-2)}
+.srm-item > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.srm-item b{font:700 14px/1.3 var(--font-body);letter-spacing:.02em}
+.srm-item small{font:400 12px/1.4 var(--font-body);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srm-item:hover,.srm-item:focus-visible{border-color:var(--frame-hi);background:rgba(255,255,255,.05)}
+.srm-item:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+
+.srm-facts{display:grid;gap:6px;margin:0 0 12px}
+.srm-facts div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:6px 8px;
+  border:1px solid var(--frame);background:rgba(8,7,5,.42);font:400 13px/1.6 var(--font-body)}
+.srm-facts dt{margin:0;font-weight:700;color:var(--dim)}
+.srm-facts dd{margin:0;color:var(--text)}
+
+.srm-reset{margin-top:auto;padding:6px 0;border:0;background:none;color:var(--orange-2);cursor:pointer;
+  font:700 13px/1.4 var(--font-body);text-align:left}
+.srm-reset:hover,.srm-reset:focus-visible{color:#ffc061;text-decoration:underline}
+.srm-reset--lead{margin-top:0}
+
+@media (max-width:1080px){
+  .srmap{grid-template-columns:1fr}
+  .srmap__side{min-height:0}
+}
+@media (max-width:700px){
+  .srhero{margin-top:14px}
+  .srhero__head h2 span{display:none}
+  .srm-pin{width:22px;height:22px;border-width:1.5px}
+  .srm-panel__title{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .srm-zone,.srm-pin,.srm-leg,.srm-item{transition:none!important}
+}
+
+/* D-HN6 钻台分区图去外框，对齐首页 D-HN4 */
+.srmap__stage{border:0}
+.srmap__side{border:0;background:none}
+
+/* D-HN6 钻台地图舞台透明、侧栏条目轻量行，融进页面底 */
+.srmap__stage{background:none}
+.srm-leg,.srm-item{border:0;background:none;box-sizing:border-box}
+.srm-leg:hover,.srm-leg:focus-visible,.srm-item:hover,.srm-item:focus-visible{background:rgba(255,154,42,.07);border:0}
+
+/* D-HN7 单层外框：钻台分区图整体框住 */
+.srmap{border:1px solid rgba(154,125,69,.24);background:rgba(15,12,9,.42);padding:14px}
+
+/* ======================================================================
+   D-HN9（2026-12-24）分区信息栏独立成框，字号与左栏条目对齐
+   ====================================================================== */
+.srmap{gap:14px;border:0;background:none;padding:0}
+.srmap__stage{
+  border:1px solid rgba(154,125,69,.30);
+  background:rgba(15,12,9,.42);
+}
+.srmap__side{
+  padding:18px 18px 16px;
+  border:1px solid rgba(154,125,69,.38);
+  background:linear-gradient(180deg,rgba(35,27,18,.96) 0%,rgba(15,12,9,.98) 100%);
+}
+.srm-panel__title{font-size:21px}
+.srm-panel__title span{font-size:13px}
+.srm-panel__sum{margin-bottom:14px;font-size:14.5px;line-height:1.75}
+.srm-legend,.srm-list{gap:3px;margin-bottom:14px}
+.srm-leg{padding:9px 10px;font-size:15.5px}
+.srm-leg small{font-size:13px}
+.srm-item{padding:8px 10px}
+.srm-item b{font-size:15.5px}
+.srm-item small{font-size:13px}
+.srm-facts{margin-bottom:14px}
+.srm-facts div{font-size:14px}
+.srm-reset,
+.srm-reset--lead{
+  margin-top:auto;
+  padding:8px 10px;
+  font-size:15.5px;
+  font-weight:700;
+}
+@media (max-width:700px){
+  .srmap{gap:10px}
+  .srmap__side{padding:15px 14px 13px}
+  .srm-panel__title{font-size:19px}
+}

@@ -1,0 +1,109 @@
+/* ======================================================================
+   职业页顶部「四职业选人屏」（roles.html，D-SRM6 / D-SRM8）
+   与钻台分区图 .srhero 同版式位：全宽通栏、去外框融进页面底；右侧 300px 速览栏。
+   四个槽位按立绘原始宽高比分配列宽（0.614 / 0.703 / 1.056 / 0.945），四人等高站成一排；
+   脚下只有职业名（中文 + 英文），不放一句话职能。
+   ====================================================================== */
+
+.rlhero{max-width:var(--shell);margin:14px auto 0}
+@media (min-width:1240px){.rlhero{margin-left:0}}
+
+.rlpick{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch}
+
+/* —— 舞台：四名矮人并排站在各自职业色里，等高 —— */
+.rlpick__stage{position:relative;min-width:0;display:grid;grid-template-columns:0.614fr 0.703fr 1.056fr 0.945fr;
+  align-items:end;align-content:end;padding:6px 0 0}
+.rlpick__slot{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  padding:0;border:0;background:none;appearance:none;font:inherit;color:var(--text);
+  cursor:pointer;--cc:var(--orange-2);-webkit-tap-highlight-color:transparent}
+.rlpick__art{display:block;width:100%;height:auto;object-fit:contain;object-position:center bottom;
+  pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) saturate(.64) brightness(.8);
+  transition:transform 160ms var(--ease),filter 160ms var(--ease)}
+/* 脚下职业色地光：一小团椭圆光晕 + 底缘一条职业色细线 */
+.rlpick__slot::before{content:"";position:absolute;left:12%;right:12%;bottom:57px;height:12px;border-radius:50%;
+  background:var(--cc);filter:blur(9px);opacity:.16;pointer-events:none;
+  transition:opacity 160ms var(--ease),height 160ms var(--ease)}
+.rlpick__slot::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cc) 22%,var(--cc) 78%,transparent);
+  opacity:.22;pointer-events:none;transition:opacity 160ms var(--ease)}
+.rlpick__label{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  width:100%;min-height:62px;padding:4px 0 10px;text-align:center}
+.rlpick__emblem{width:26px;height:26px;object-fit:contain;opacity:.6;
+  transition:opacity 160ms var(--ease),transform 160ms var(--ease)}
+.rlpick__label b{font:800 17px/1.2 var(--font-body);letter-spacing:.05em;color:var(--text);
+  transition:color 160ms var(--ease)}
+.rlpick__label em{font:600 11.5px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* 预览态：被选中的矮人亮起来、往上抬一步，其余压暗 */
+.rlpick__slot.is-active .rlpick__art{transform:translateY(-8px);
+  filter:drop-shadow(0 16px 20px rgba(0,0,0,.55)) saturate(1) brightness(1)}
+.rlpick__slot.is-active::before{opacity:.5;height:16px}
+.rlpick__slot.is-active::after{opacity:1}
+.rlpick__slot.is-active .rlpick__emblem{opacity:1;transform:scale(1.1)}
+.rlpick__slot.is-active .rlpick__label b{color:var(--cc)}
+.rlpick[data-rlpick-state^="pick:"] .rlpick__slot:not(.is-active) .rlpick__art{filter:drop-shadow(0 8px 12px rgba(0,0,0,.4)) saturate(.4) brightness(.58)}
+/* 钉住态（点击 / 左栏选中后）：职业色细框与底缘线固定保留，鼠标移走也不复位 */
+.rlpick__slot.is-picked{outline:2px solid var(--cc);outline-offset:-2px}
+.rlpick__slot.is-picked::after{opacity:.75}
+.rlpick__slot.is-picked:not(.is-active) .rlpick__label b{color:var(--cc)}
+/* 键盘聚焦不画整块矩形框，只给职业名加下划线（选中框由 .is-picked 承担） */
+.rlpick__slot:focus-visible{outline:none}
+.rlpick__slot:focus-visible .rlpick__label b{text-decoration:underline;text-underline-offset:3px}
+
+/* —— 侧栏：默认四职业入口 / 悬停或钉住后的装备速览 —— */
+.rlpick__side{display:flex;flex-direction:column;min-width:0;padding:16px 12px 14px}
+.rlp-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 19px/1.3 var(--font-body);color:var(--text)}
+.rlp-title span{margin-left:auto;font:600 11.5px/1.3 var(--font-mono);letter-spacing:.06em;color:var(--muted);text-align:right}
+.rlp-dot{width:11px;height:11px;flex:none;background:var(--cc,var(--orange-2))}
+.rlp-sum{margin:0 0 12px;font:400 13.5px/1.7 var(--font-body);color:var(--muted)}
+
+.rlp-rows{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.rlp-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;
+  box-sizing:border-box;color:var(--text);cursor:pointer;text-align:left;
+  font:700 15px/1.3 var(--font-body);transition:background 130ms var(--ease)}
+.rlp-row__ico{width:26px;height:26px;object-fit:contain;flex:none;opacity:.78}
+.rlp-row em{font:600 11.5px/1.3 var(--font-mono);letter-spacing:.06em;color:var(--muted)}
+.rlp-row__go{margin-left:auto;color:var(--muted);font:600 14px/1 var(--font-mono)}
+.rlp-row:hover,.rlp-row:focus-visible{background:rgba(255,154,42,.07)}
+.rlp-row:hover b,.rlp-row:focus-visible b{color:var(--cc,var(--orange-2))}
+.rlp-row:focus-visible{outline:2px solid var(--orange-2);outline-offset:-2px}
+
+.rlp-gear{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;min-width:0}
+.rlp-gear__row{display:grid;grid-template-columns:3.8em minmax(0,1fr);gap:6px;align-items:start}
+.rlp-gear__row dt{font:700 13.5px/1.65 var(--font-body);color:var(--dim)}
+.rlp-gear__list{margin:0;display:flex;flex-direction:column;gap:2px;font:400 14px/1.6 var(--font-body);color:var(--text)}
+/* 投掷物：四个名字横向排开，放不下自动折行 */
+.rlp-gear__list.rlp-gear__tags{flex-direction:row;flex-wrap:wrap;gap:2px 12px}
+.rlp-gear__item{position:relative;padding-left:10px}
+.rlp-gear__item::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  background:var(--cc,var(--orange-2));opacity:.8;transform:rotate(45deg)}
+.rlp-gear__link{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);
+  transition:color 130ms var(--ease),border-color 130ms var(--ease)}
+.rlp-gear__link:hover,.rlp-gear__link:focus-visible{color:var(--cc,var(--orange-2));border-color:currentColor}
+.rlp-gear__link:focus-visible{outline:1px solid var(--orange-2);outline-offset:2px}
+
+/* 回到「职业总览」（D-HN11 删除左栏后保留的返回入口；橙色深字 + 单层框） */
+.rlp-back{display:inline-flex;align-items:center;align-self:flex-start;margin-top:auto;padding:8px 12px;
+  border:1px solid rgba(255,154,42,.58);background:rgba(12,9,6,.55);color:var(--orange-2);cursor:pointer;
+  font:800 14px/1.3 var(--font-body);transition:color 130ms var(--ease),border-color 130ms var(--ease),background 130ms var(--ease)}
+.rlp-back:hover,.rlp-back:focus-visible{color:#ffc061;border-color:rgba(255,154,42,.95);background:rgba(255,154,42,.12)}
+.rlp-back:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+
+@media (max-width:1080px){
+  .rlpick{grid-template-columns:1fr}
+  .rlpick__side{padding:4px 0 0;max-width:560px}
+}
+@media (max-width:700px){
+  .rlhero{margin-top:10px}
+  .rlpick__stage{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:4px}
+  /* 2×2 时每人固定同一高度、横向居中，四张立绘依然等高 */
+  .rlpick__art{width:auto;height:162px;max-width:100%;margin:0 auto}
+  .rlpick__slot::before{bottom:57px}
+  .rlpick__label{min-height:56px}
+  .rlpick__label b{font-size:16px}
+  .rlp-title{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rlpick__art,.rlpick__slot::before,.rlpick__slot::after,.rlpick__emblem,.rlpick__label b,.rlp-row,.rlp-gear__link{transition:none!important}
+}

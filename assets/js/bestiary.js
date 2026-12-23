@@ -71,14 +71,26 @@
     if (v >= 10) return String(Math.round(v));
     return String(Math.round(v * 100) / 100);
   }
+  // D-C30：本体无敌、可击杀生命在附着单位上的特殊生物（与 build.py _HP_ENTITY 同构）。
+  // BET-C 引擎 hp=99999 是无敌哨兵；生命取维基每只电噬吸虫 baseHp=1300，缩放仍走 ExtraLarge 曲线。
+  var HP_ENTITY = {
+    "infected-mule": {
+      dt: "吸虫生命",
+      prefix: "每只",
+      note: "BET-C 本体完全无敌；它固定附着 2 只赛伊纳奇电噬吸虫，全部清除后才能重启 BET-C。"
+    }
+  };
   function effHp(c, d, players) {
     var e = c.engine || {};
-    if (e.hp == null || !d) return null;
+    var ent = HP_ENTITY[c.id];
+    var wikiHp = (c.wiki || {}).baseHp;
+    var hp = (ent && typeof wikiHp === "number" && isFinite(wikiHp)) ? wikiHp : e.hp;
+    if (hp == null || !d) return null;
     var sc = e.scaling || "NormalEnemy";
-    if (sc === "NoScaling") return { base: e.hp, value: e.hp, mult: null };
+    if (sc === "NoScaling") return { base: hp, value: hp, mult: null };
     var arr = d[RES_FIELD[sc] || "normalResistance"] || [1, 1, 1, 1];
     var mult = arr[Math.min(arr.length - 1, players - 1)];
-    return { base: e.hp, value: e.hp * mult, mult: mult };
+    return { base: hp, value: hp * mult, mult: mult };
   }
   function diffControls(d, players) {
     // 单行难度挡位（D-C19/D-C20）：按维基风险维度分三组——常规 1–5 + 突变 5+1/5+2、深潜 3.5、精英深潜 4.5/5.5
@@ -133,30 +145,77 @@
     var mult = arr.length ? arr[Math.min(arr.length - 1, players - 1)] : 1;
     return base * mult;
   }
-  function atksHtml(w, d, players) {
+  function atksHtml(w, d, players, pakNames, passive) {
     var atks = w.attacks || [];
-    if (!atks.length) return '<dd class="is-none" title="维基未记录攻击数值，即不会攻击">无</dd>';
     var out = "";
     atks.forEach(function (a) {
       if (typeof a.damage !== "number" || !isFinite(a.damage)) return;
       var cold = a.damageType === "Cold";
       var small = cold ? "<small>基准</small>" : "";
-      out += '<span class="bm-data__atk"><span class="bm-data__atk-name">' +
-        esc(a.nameZh || a.name || "—") + "</span><b>" + esc(dmgFmt(dmgVal(a, d, players))) + "</b>" + small +
+      out += '<span class="bm-data__atk"><span class="bm-data__atk-top">' +
+        '<span class="bm-data__atk-name">' + esc(a.nameZh || a.name || "—") + "</span>" +
         '<span class="bm-data__atk-type">' +
-        esc(a.damageTypeZh || DMG_TYPE_ZH[a.damageType] || a.damageType || "—") + "</span></span>";
+        esc(a.damageTypeZh || DMG_TYPE_ZH[a.damageType] || a.damageType || "—") + "</span></span>" +
+        '<span class="bm-data__atk-num"><b>' + esc(dmgFmt(dmgVal(a, d, players))) + "</b>" + small + "</span></span>";
     });
-    if (!out) return '<dd class="is-none" title="维基未记录攻击数值，即不会攻击">无</dd>';
-    return '<dd class="bm-data__atks">' + out + "</dd>";
+    if (out) return '<dd class="bm-data__atks">' + out + "</dd>";
+    // 维基无单次数值，但 pak 有攻击动作名：列名并标待核，不武断显示「无」（D-C28）
+    var names = (pakNames || []).filter(function (n) { return n && n !== "—"; });
+    if (names.length) {
+      var chips = names.map(function (n) {
+        return '<span class="bm-data__atk bm-data__atk--plain"><span class="bm-data__atk-name">' + esc(n) + "</span></span>";
+      }).join("");
+      return '<dd class="bm-data__atks">' + chips + '<small class="bm-data__note">伤害数值维基暂无</small></dd>';
+    }
+    if (passive) return '<dd class="is-none" title="被动生物，不会主动攻击">无</dd>';
+    return '<dd class="is-none">维基暂无攻击数据</dd>';
   }
   // —— 护甲行（D-C24，维基信息框 Armor 行口径）：与 build.py _armor_html 同构 ——
-  function armorHtml(w) {
+  // 护甲类型徽章（D-C29，与 build.py _armor_html 同构；kind 由 armor_kind_patch 核证写入）
+  var ARMOR_KIND = {
+    light: ["db-armor-light.webp", "轻型护甲"],
+    heavy: ["db-armor-heavy.webp", "重型护甲"],
+    unbreakable: ["db-armor-unbreakable.webp", "不可破坏护甲"]
+  };
+  var ARMOR_KIND_TEXT = { medium: "中型护甲" };
+  var TEXT_ARMOR_KIND = { "hydra-weed-core": "unbreakable" };
+  function armorBadge(kind) {
+    var m = ARMOR_KIND[kind];
+    if (!m) return "";
+    return '<img class="bm-data__ak" src="assets/img/' + m[0] + '" alt="" title="' + m[1] +
+      '" width="20" height="23">';
+  }
+  function armorKindAttr(kind) {
+    if (ARMOR_KIND[kind]) {
+      return '<span class="bm-data__armor-attr"><small>护甲类型</small>' +
+        '<b class="is-kind is-kind--' + kind + '">' + ARMOR_KIND[kind][1] + "</b></span>";
+    }
+    if (ARMOR_KIND_TEXT[kind]) {
+      return '<span class="bm-data__armor-attr"><small>护甲类型</small>' +
+        '<b class="is-kind is-kind--medium">' + ARMOR_KIND_TEXT[kind] + "</b></span>";
+    }
+    return "";
+  }
+  function armorHtml(c) {
+    c = c || {};
+    var w = c.wiki || {};
     var parts = w.armorParts || [];
-    if (!parts.length) return '<dd><span class="is-none">维基暂无</span></dd>';
+    if (!parts.length) {
+      var text = String(c.armor || w.armor || "").trim();
+      if (!text) return '<dd><span class="is-none">维基暂无</span></dd>';
+      if (text.indexOf("无甲") >= 0) return '<dd><span class="is-none">无甲</span></dd>';
+      var badge0 = armorBadge(TEXT_ARMOR_KIND[c.id]);
+      return '<dd class="bm-data__armors"><span class="bm-data__armor bm-data__armor--text">' +
+        '<span class="bm-data__loc">' + badge0 +
+        '<span class="bm-data__loc-txt">' + esc(text) + "</span></span></span></dd>";
+    }
     var out = "";
     parts.forEach(function (p) {
       var loc = String(p.locZh || p.loc || "—").split("^").join(" · ");
-      var items = '<span class="bm-data__loc">' + esc(loc) + "</span>";
+      var kind = p.kind;
+      var items = '<span class="bm-data__loc">' + armorBadge(kind) +
+        '<span class="bm-data__loc-txt">' + esc(loc) + "</span></span>";
+      items += armorKindAttr(kind);
       [["strength", "护甲强度"], ["hp", "护甲基础生命"]].forEach(function (kv) {
         var v = p[kv[0]];
         if (typeof v === "number" && isFinite(v)) {
@@ -181,15 +240,22 @@
       : '<p class="bm-data__cap">生物数据 <span>基础值 · 未计难度缩放</span></p>';
     var rows = [];
     var eff = effHp(c, d, players);
+    var hpEnt = HP_ENTITY[c.id];
+    var hpDt = hpEnt ? hpEnt.dt : "生命";
     if (eff) {
-      var dd;
-      if (eff.mult == null) dd = "<b>" + esc(hpFmt(eff.value)) + "</b><small>基础 " + esc(num(eff.base)) + " · 不缩放</small>";
-      else dd = "<b>" + esc(hpFmt(eff.value)) + "</b><small>基础 " + esc(num(eff.base)) + " · ×" + fixed(eff.mult, 2) + "</small>";
-      rows.push('<div class="is-wide" data-diff-hp><dt>生命</dt><dd>' + dd + "</dd></div>");
+      var meta;
+      if (eff.mult == null) meta = "基础 " + esc(num(eff.base)) + " · 不缩放";
+      else meta = "基础 " + esc(num(eff.base)) + " · ×" + fixed(eff.mult, 2);
+      if (hpEnt) meta = esc(hpEnt.prefix) + " · " + meta;
+      var hpNote = hpEnt ? '<p class="bm-data__hp-note">' + esc(hpEnt.note) + "</p>" : "";
+      var dd = "<b>" + esc(hpFmt(eff.value)) + "</b><small>" + meta + "</small>" + hpNote;
+      rows.push('<div class="is-wide" data-diff-hp><dt>' + hpDt + "</dt><dd>" + dd + "</dd></div>");
     } else {
-      rows.push('<div class="is-wide" data-diff-hp><dt>生命</dt><dd class="is-none">—</dd></div>');
+      rows.push('<div class="is-wide" data-diff-hp><dt>' + hpDt + '</dt><dd class="is-none">—</dd></div>');
     }
-    rows.push('<div class="is-wide" data-diff-dmg><dt>伤害</dt>' + atksHtml(w, d, players) + "</div>");
+    var pakAtkNames = (c.attacks || []).map(function (a) { return a.name; });
+    rows.push('<div class="is-wide" data-diff-dmg><dt>伤害</dt>' +
+      atksHtml(w, d, players, pakAtkNames, c.passive) + "</div>");
     var weakLoc = String(w.weakLocationZh || "").trim();
     var wm = w.weakMult;
     var ddW;
@@ -201,7 +267,7 @@
       ddW = '<span class="is-none">维基暂无</span>';
     }
     rows.push('<div class="is-wide"><dt>弱点</dt><dd>' + ddW + "</dd></div>");
-    rows.push('<div class="is-wide"><dt>护甲</dt>' + armorHtml(w) + "</div>");
+    rows.push('<div class="is-wide"><dt>护甲</dt>' + armorHtml(c) + "</div>");
     return '<section class="bm-data" data-bs-engine aria-label="生物数据">' + cap + diffControls(d, players) +
       '<dl class="bm-data__list">' + rows.join("") + "</dl>" + resHtml(c) + "</section>";
   }

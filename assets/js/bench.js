@@ -1,4 +1,4 @@
-/* 武器加点台（2026-12-16 版式：顶=武器标签条，左=武器图+数值，右=游戏式改装树——
+/* 武器加点台（2026-12-23 版式：顶=职业竖栏与武器瓷砖，左=武器图+数值，右=游戏式改装树——
    每层一行六边形格，层间连线，效果详情收进下方详情框）。
    数据来自页面内嵌 JSON（#bench-data），由 build.py 生成。
    结算顺序遵循 wiki：先模组（逐层 3 选 1），后超频。 */
@@ -10,7 +10,12 @@
   var DATA = dataEl ? JSON.parse(dataEl.textContent) : null;
   if (!DATA) return;
 
-  var state = { weapon: "gk2", mods: {}, oc: null, openCls: null };
+  var state = {
+    weapon: "gk2",
+    mods: {},
+    oc: null,
+    openCls: DATA.weapons.length ? DATA.weapons[0].cls : null
+  };
   var lastSel = null; // {type:"mod",tier,mid} | {type:"oc",id} —— 详情框展示最近一次选择
   var hoverSel = null; // 指针悬停的模组/超频：左栏临时显示「当前 → 选用后」对比，移开即还原
   var hoverDetail = null; // 悬停中的模组/超频：右下详情框同步显示它的说明，移开回到最近点选/默认提示
@@ -26,9 +31,15 @@
   var dpsEl = root.querySelector("[data-bench-dps]");
   var resetEl = root.querySelector("[data-bench-reset]");
 
-  /* —— 顶部选择框：按职业折叠，点击展开该职业全部条目 —— */
+  /* —— 顶部选择区：左侧职业竖栏，右侧当前职业的武器/道具面板 —— */
   var SLOT_ORDER = ["primary", "secondary", "equip", "throw"];
   var SLOT_LABEL = { primary: "主武器", secondary: "副武器", equip: "特殊道具", throw: "投掷物" };
+  var CLASS_COLOR = {
+    scout: "#5EAAF2",
+    gunner: "#A8C85C",
+    engineer: "#F05A47",
+    driller: "#FFC94D"
+  };
 
   function classGroups() {
     var out = [];
@@ -43,30 +54,49 @@
     return out;
   }
 
+  function activateClass(cls, moveFocus) {
+    state.openCls = cls;
+    weaponList();
+    if (moveFocus) {
+      var tab = tabsEl.querySelector('.bclstab[data-cls="' + cls + '"]');
+      if (tab) tab.focus();
+    }
+  }
+
   function weaponList() {
-    var html = "";
-    classGroups().forEach(function (g) {
-      var open = state.openCls === g.id;
-      var cur = null;
-      g.items.forEach(function (w) { if (w.id === state.weapon) cur = w; });
-      html +=
-        '<section class="bcls' + (open ? " is-open" : "") + (cur ? " is-current" : "") + '">' +
-        '<button type="button" class="bcls__head" data-cls="' + g.id + '"' +
-        ' aria-expanded="' + (open ? "true" : "false") + '" aria-controls="bcls-' + g.id + '">' +
-        '<img class="bcls__icon" src="assets/img/class-' + g.id + '.png" alt="">' +
-        '<span class="bcls__name">' + g.name + "</span>" +
-        (cur ? '<span class="bcls__cur">' + cur.name + "</span>" : "") +
-        '<span class="bcls__chev" aria-hidden="true"></span>' +
-        "</button>" +
-        '<div class="bcls__panel" id="bcls-' + g.id + '"' + (open ? "" : " hidden") + ">";
+    var groups = classGroups();
+    if (!groups.some(function (g) { return g.id === state.openCls; })) {
+      state.openCls = groups.length ? groups[0].id : null;
+    }
+
+    var tabsHtml = "";
+    var panelsHtml = "";
+
+    groups.forEach(function (g) {
+      var active = state.openCls === g.id;
+      var color = CLASS_COLOR[g.id] || "#ff9a2a";
+      tabsHtml +=
+        '<button type="button" class="bclstab' + (active ? " is-active" : "") + '"' +
+        ' id="btab-' + g.id + '" role="tab" data-cls="' + g.id + '"' +
+        ' aria-selected="' + (active ? "true" : "false") + '"' +
+        ' aria-controls="bcls-' + g.id + '" tabindex="' + (active ? "0" : "-1") + '"' +
+        ' style="--cls:' + color + '">' +
+        '<img class="bclstab__portrait" src="assets/img/wiki/roles/' + g.id + '.webp" alt="">' +
+        '<span class="bclstab__name">' + g.name + "</span>" +
+        "</button>";
+
+      panelsHtml +=
+        '<section class="bcls__panel" id="bcls-' + g.id + '" role="tabpanel"' +
+        ' aria-labelledby="btab-' + g.id + '"' + (active ? "" : " hidden") + ">";
+
       SLOT_ORDER.forEach(function (key) {
         var items = g.items.filter(function (w) { return w.group === key; });
         if (!items.length) return;
-        html += '<div class="bcls__sec"><p class="bcls__slot">' + SLOT_LABEL[key] +
+        panelsHtml += '<div class="bcls__sec"><p class="bcls__slot">' + SLOT_LABEL[key] +
           '</p><div class="bgrid' + (key === "throw" ? " bgrid--4" : "") + '">';
         items.forEach(function (w) {
           var locked = isWeaponGroup(w.group) && w.status !== "ok";
-          html +=
+          panelsHtml +=
             '<button type="button" class="btile' +
             (w.id === state.weapon ? " is-on" : "") +
             (locked ? " btile--locked" : "") +
@@ -77,19 +107,36 @@
             '<span class="btile__type">' + w.type + "</span>" +
             "</button>";
         });
-        html += "</div></div>";
+        panelsHtml += "</div></div>";
       });
-      html += "</div></section>";
-    });
-    tabsEl.innerHTML = html;
 
-    Array.prototype.forEach.call(tabsEl.querySelectorAll(".bcls__head"), function (btn) {
+      panelsHtml += "</section>";
+    });
+
+    tabsEl.innerHTML =
+      '<div class="bpick">' +
+      '<div class="bpick__rail" role="tablist" aria-label="按职业筛选武器">' + tabsHtml + "</div>" +
+      '<div class="bpick__panels">' + panelsHtml + "</div>" +
+      "</div>";
+
+    var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll(".bclstab"));
+    tabs.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
-        var cls = btn.getAttribute("data-cls");
-        state.openCls = state.openCls === cls ? null : cls;
-        weaponList();
+        activateClass(btn.getAttribute("data-cls"), false);
+      });
+      btn.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === "Home") next = tabs[0];
+        if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateClass(next.getAttribute("data-cls"), true);
+        }
       });
     });
+
     Array.prototype.forEach.call(tabsEl.querySelectorAll(".btile"), function (btn) {
       btn.addEventListener("click", function () {
         selectItem(btn.getAttribute("data-wid"));
@@ -108,6 +155,23 @@
     return g === "primary" || g === "secondary";
   }
 
+  // 深链：weapon-bench.html#w-<武器 id>（职业页武器名链接用）
+  function applyHash() {
+    var m = /^#w-([a-z0-9-]+)$/.exec(location.hash || "");
+    if (!m) return;
+    var w = itemById(m[1]);
+    if (!w) return;
+    if (isWeaponGroup(w.group) && w.status !== "ok") return;
+    state.weapon = w.id;
+    state.openCls = w.cls;
+    state.mods = {};
+    state.oc = null;
+    lastSel = null;
+    hoverSel = null;
+    hoverDetail = null;
+    lastShownKeys = null;
+  }
+
   function selectItem(id) {
     var w = itemById(id);
     if (!w) return;
@@ -119,6 +183,7 @@
     hoverSel = null;
     hoverDetail = null;
     lastShownKeys = null;
+    if (history.replaceState) history.replaceState(null, "", "#w-" + id);
     weaponList();
     renderMain();
     renderStats();
@@ -278,17 +343,18 @@
           if (x.id === sel.mid) m = x;
         });
         if (m) {
+          // 有特殊属性 chip 时只显示精简条目，官方长描述不再重复展示（无 chip 时兜底）
+          var mFx = (!m.chips || !m.chips.length) && m.fx ? '<p class="bdetail__fx">' + m.fx + "</p>" : "";
           html = '<p class="bdetail__name">' + m.name +
-                 (m.en ? '<em class="bdetail__en">' + m.en + "</em>" : "") + "</p>" +
-                 '<p class="bdetail__fx">' + m.fx + "</p>" + chipsHtml(m.chips);
+                 (m.en ? '<em class="bdetail__en">' + m.en + "</em>" : "") + "</p>" + mFx + chipsHtml(m.chips);
         }
       } else if (sel.type === "oc") {
         d.ocs.forEach(function (x) {
           if (x.id === sel.id) {
+            var oFx = (!x.chips || !x.chips.length) && x.fx ? '<p class="bdetail__fx">' + x.fx + "</p>" : "";
             html = '<p class="bdetail__name">' + x.name +
                    '<em class="bdetail__kind">超频 · ' + kindName(x.kind) + "</em>" +
-                   (x.en ? '<em class="bdetail__en">' + x.en + "</em>" : "") + "</p>" +
-                   '<p class="bdetail__fx">' + x.fx + "</p>" + chipsHtml(x.chips);
+                   (x.en ? '<em class="bdetail__en">' + x.en + "</em>" : "") + "</p>" + oFx + chipsHtml(x.chips);
           }
         });
       }
@@ -297,8 +363,8 @@
     el.innerHTML = html ||
       '<p class="bdetail__hint">' +
       (hasOcs
-        ? "点击六边形格选择模组、点选超频胶囊挂载，效果说明显示在这里；再次点击可取消。"
-        : "点击六边形格选择模组，效果说明显示在这里；再次点击可取消。") +
+        ? "点选模组或超频查看效果，再次点击取消。"
+        : "点选模组查看效果，再次点击取消。") +
       "</p>";
   }
 
@@ -342,19 +408,48 @@
       !Object.keys(ops.mul_mag || {}).length;
   }
 
+  /* 数值 chip（如「伤害 +3」「最大散布 ×0.5」）已由数值行实时结算，
+     特殊效果汇总里跳过；条件增伤 / 异常状态 / 机制句 / 面板没有的特殊数值保留。
+     判定：chip 以当前武器某条数值行的 label 开头，且整句是「标签 + 数值」格式。 */
+  function statLabels(d) {
+    var defs = (d && d.stats) || DATA.stats || [];
+    return defs.map(function (x) { return x.label; }).filter(Boolean);
+  }
+
+  function isPanelNumericChip(text, labels) {
+    if (!text || !/\d/.test(text)) return false;
+    var h = text.split(/[0-9+\-×]/, 1)[0].replace(/\s+$/, "");
+    if (!h || h.length < 2) return false;
+    for (var i = 0; i < labels.length; i++) {
+      var lb = labels[i];
+      if (h === lb) return true;
+      if (Math.abs(h.length - lb.length) <= 3 &&
+          (h.indexOf(lb) >= 0 || lb.indexOf(h) >= 0)) return true;
+    }
+    return false;
+  }
+
+  /* 单个已选模组 / 超频要在面板底部常驻的特殊效果文本 */
+  function effectTextsOf(x, labels) {
+    var out = [];
+    (x.chips || []).forEach(function (c) {
+      if (c && c.t && !isPanelNumericChip(c.t, labels) && out.indexOf(c.t) < 0) {
+        out.push(c.t);
+      }
+    });
+    // 无 chip 的纯机制项才用名称兜底；纯数值项过滤后为空属正常（数值行已表达）
+    if (!out.length && isSpecial(x) && x.name) out.push(x.name);
+    return out;
+  }
+
   function specialsOf(st) {
     var d = DATA.data[state.weapon];
     if (!d) return [];
+    var labels = statLabels(d);
     var out = [];
     function add(x) {
-      if (!isSpecial(x)) return;
-      var cs = x.chips || [];
-      if (!cs.length) {
-        if (out.indexOf(x.name) < 0) out.push(x.name);
-        return;
-      }
-      cs.forEach(function (c) {
-        if (c && c.t && out.indexOf(c.t) < 0) out.push(c.t);
+      effectTextsOf(x, labels).forEach(function (t) {
+        if (out.indexOf(t) < 0) out.push(t);
       });
     }
     d.tiers.forEach(function (tier, ti) {
@@ -550,7 +645,14 @@
     });
   }
 
+  applyHash();
   weaponList();
   renderMain();
   renderStats();
+  window.addEventListener("hashchange", function () {
+    applyHash();
+    weaponList();
+    renderMain();
+    renderStats();
+  });
 })();

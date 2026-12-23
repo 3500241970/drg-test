@@ -1,6 +1,6 @@
 /* ======================================================================
    特长图鉴（perks.html，D-P1～D-P8）· HUD 化改版
-   版式：编号斜切标题条（.psec）+ 粘性锚点导航（.pnav）+ 双层裁切瓷砖
+   版式：编号斜切标题条（.psec）+ 双层裁切瓷砖（顶部锚点导航 .pnav 已于 2026-12-24 删除）
    主题事实：--cyan/--cyan-2 变量名沿用，实际值为沙金 #D9C87A/#F0E6B0
    ====================================================================== */
 
@@ -32,33 +32,6 @@ body.page-perks{
   background-size:auto,auto,auto,26px 26px,auto;
   background-repeat:no-repeat,no-repeat,repeat,repeat,no-repeat;
 }
-
-/* —— 粘性锚点导航条 —— */
-.pnav{
-  position:sticky;top:var(--gmenu-h);z-index:15;
-  display:flex;align-items:stretch;height:var(--nav-h);
-  max-width:var(--shell);margin:16px auto 0;
-  background:rgba(16,13,9,.92);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border:1px solid var(--frame);
-  overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;
-}
-.pnav::-webkit-scrollbar{display:none}
-.pnav a{
-  display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:max-content;
-  padding:0 20px;color:var(--muted);text-decoration:none;white-space:nowrap;
-  font:700 13px/1 var(--font-body);letter-spacing:.08em;
-  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),box-shadow var(--fast) var(--ease);
-}
-.pnav a b{font:400 12px/1 var(--font-mono);color:var(--dim);letter-spacing:.05em}
-.pnav a:hover{color:var(--orange-2);background:rgba(255,154,42,.06)}
-.pnav a[aria-current="true"]{
-  color:var(--orange-2);background:rgba(255,154,42,.08);
-  box-shadow:inset 0 -2px 0 var(--orange);
-}
-.pnav a[aria-current="true"] b{color:var(--orange)}
-.pnav a:focus-visible{outline:2px solid var(--orange-2);outline-offset:-2px}
 
 /* —— HUD 区块框：直角半透面板 + 编号斜切标题条 —— */
 .psec{
@@ -146,10 +119,14 @@ body.page-perks{
   clip-path:polygon(var(--clip-badge) 0,100% 0,calc(100% - var(--clip-badge)) 100%,0 100%)}
 .pm-type.is-active{background:rgba(217,200,122,.16);color:var(--cyan-2)}
 .pm-type.is-passive{background:rgba(255,154,42,.16);color:var(--orange-2)}
-.pm-top{flex:none;margin-left:8px;padding:2px 8px;border:1px solid var(--frame);
-  font:600 11.5px/1.6 var(--font-body);letter-spacing:.06em;color:var(--dim);text-decoration:none;
-  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
-.pm-top:hover{color:var(--orange-2);border-color:var(--frame-hi)}
+/* 2026-12-24：每卡的「↑ 阵列」改为「详细说明」标题带内的全局「收起」按钮（build.py 卡头不再输出返回链） */
+.pm-collapse{flex:none;margin-left:auto;display:inline-flex;align-items:center;
+  padding:3px 16px;border:1px solid rgba(255,154,42,.6);
+  background:rgba(255,154,42,.16);
+  font:700 15px/1.5 var(--font-body);letter-spacing:.1em;color:var(--orange-2);text-decoration:none;white-space:nowrap;
+  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.pm-collapse:hover{color:#1A1207;background:var(--orange);border-color:var(--orange)}
+.pm-collapse:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
 
 .pm-basewrap{display:flex;align-items:center;gap:16px;margin:12px 16px 0;padding:12px 14px;
   border:1px solid var(--frame);
@@ -269,7 +246,6 @@ table.pm-table tr:last-child td{border-bottom:0}
   .ptile img{width:36px;height:36px}
   .ptile b{font-size:11.5px}
   .pprof__grid{grid-template-columns:1fr}
-  .pnav a{flex:0 0 auto;padding:6px 10px;font-size:12px}
   .pm-count{margin-left:0}
   /* 固定参数铭牌条：两列网格 + 分组独占行；英文字段保留并排（缩为极小灰字），字段名同时存 li 的 title 兜底 */
   .pm-fixed__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
@@ -290,4 +266,206 @@ table.pm-table tr:last-child td{border-bottom:0}
 }
 
 /* —— 打印 —— */
-@media print{.gmenu,.pnav{display:none}}
+@media print{.gmenu{display:none}}
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：底纹 / 锚点条 / 区块框 / 瓷砖 / 条目卡
+   ====================================================================== */
+body.page-perks{
+  background-color:var(--bg0);
+  background-image:
+    radial-gradient(1100px 520px at 50% -170px,rgba(255,154,42,.11),transparent 72%),
+    radial-gradient(760px 460px at 100% 0%,rgba(217,200,122,.05),transparent 70%),
+    radial-gradient(120% 95% at 50% 42%,transparent 56%,rgba(0,0,0,.42) 100%),
+    var(--scan),
+    var(--hexgrid),
+    linear-gradient(180deg,#17130F 0%,var(--bg0) 48%,#0C0A07 100%);
+  background-size:auto,auto,auto,auto,28px 28px,auto;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,no-repeat;
+  background-attachment:fixed,fixed,fixed,scroll,scroll,fixed;
+}
+
+.psec{
+  background:linear-gradient(180deg,rgba(26,21,16,.86),rgba(16,13,10,.86));
+  border-color:rgba(154,125,69,.42);
+  box-shadow:var(--shadow-card);
+}
+.psec__band{
+  background:linear-gradient(90deg,#2A1E12 0%,#17130E 55%,#12100C 100%);
+  border-bottom-color:rgba(154,125,69,.42);
+}
+.psec__num{text-shadow:0 0 14px rgba(255,154,42,.35)}
+.psgroup__head{letter-spacing:.06em}
+.psgroup--passive .psgroup__head{
+  background:linear-gradient(90deg,rgba(84,52,25,.82) 0%,rgba(56,42,28,.25) 60%,rgba(56,42,28,0) 100%);
+}
+
+.ptile:hover{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(217,200,122,.35))}
+.psgroup--passive .ptile:hover{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,154,42,.4))}
+
+.pcard{
+  background:linear-gradient(180deg,#1D1812 0%,#13100C 100%);
+  border-color:rgba(154,125,69,.42);
+  box-shadow:var(--shadow-card);
+}
+@keyframes pflash{0%{background:rgba(255,154,42,.16)}100%{background:#15110c}}
+.pm-title{
+  background:linear-gradient(90deg,#261C12 0%,#14110D 62%,#12100C 100%);
+  border-bottom-color:rgba(154,125,69,.42);
+}
+.pm-ico{filter:drop-shadow(0 4px 8px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(255,154,42,.12))}
+.pm-basewrap{
+  background:
+    radial-gradient(ellipse at 8% 50%,rgba(255,154,42,.14) 0%,rgba(255,154,42,.03) 50%,rgba(12,10,7,0) 78%),
+    linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.pm-lv{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+}
+.pm-lv__cap{
+  background:linear-gradient(90deg,rgba(255,154,42,.11) 0%,rgba(255,154,42,0) 70%);
+  border-bottom-color:rgba(154,125,69,.4);
+}
+table.pm-table th{
+  background:linear-gradient(180deg,#2B2218 0%,#1F1911 100%);
+  border-bottom-color:rgba(154,125,69,.45);
+}
+.pm-fixed{background-color:#1A1510}
+.pcards-hint{
+  background:linear-gradient(180deg,#1B1611 0%,#11100C 100%),var(--hexgrid);
+  border-color:rgba(154,125,69,.4);
+}
+.pprof__cell{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.psnote{border-left:2px solid rgba(154,125,69,.5);padding-left:10px}
+
+@media (prefers-reduced-motion:reduce){
+  .ptile:hover{filter:none}
+}
+
+/* ======================================================================
+   2026-12-24：顶部 / 右侧锚点导航（.pnav）已删除，仅保留宽屏锚点偏移
+   ====================================================================== */
+@media (min-width:1560px){
+  /* 顶栏不占高度时锚点偏移收回到顶栏下方即可 */
+  .psec,.pcard,.ptile{scroll-margin-top:76px}
+  .psec:first-of-type{margin-top:18px}
+}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（特长页 + 固定参数铭牌 D-P14 展示覆盖）
+   覆盖说明：用户已确认英文原字段名不在正文并排显示，收入 li 的 title 悬停可查；
+   中文标签与数值成为第一视觉层级。
+   ====================================================================== */
+.psec__t{font-size:16px}
+.psec__meta{font-size:12.5px;font-family:var(--font-body)}
+.ptiles{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.ptile{padding:12px 8px 10px}
+.ptile b{font-size:14px;line-height:1.35}
+.psgroup__head span{font-size:12.5px;font-family:var(--font-body)}
+.pm-title h2{font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.pm-type{font-size:13px}
+.pm-base__cap{font-size:13px}
+.pm-base p{font-size:15.5px;line-height:1.85}
+.pm-base p + p{margin-top:6px}
+.pm-count{font-size:12.5px;font-family:var(--font-body)}
+.pm-lv__cap{font-size:13.5px;padding:9px 12px}
+.pm-lv__cap span{font-size:12.5px}
+table.pm-table th{font:700 13.5px/1.5 var(--font-body);letter-spacing:.03em;text-transform:none;padding:8px 12px}
+table.pm-table td{padding:9px 12px}
+.pm-lvnum{font-size:15px}
+.pm-lveff{font-size:15px;line-height:1.75}
+.pm-lveff b{font-size:14px}
+.pm-src{font-size:13px}
+.pcards-hint{font-size:14.5px}
+
+/* 固定参数铭牌条：英文原字段名隐藏（title 保留），中文 14px / 数值 14px */
+.pm-fixed{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
+  margin-top:8px;padding:8px 10px;
+}
+.pm-fixed__tag{
+  flex:none;margin-right:0;font:600 12.5px/1.6 var(--font-body);
+  padding:0 6px;letter-spacing:.02em;
+}
+.pm-fixed__list{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.pmv{
+  display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;
+  white-space:normal;max-width:100%;padding:4px 8px;
+  border:1px solid rgba(154,125,69,.32);background:rgba(14,11,8,.75);
+}
+.pmv::before{content:none}
+.pmv__field{display:none!important}
+.pm-lveff .pmv span{margin-top:0;display:inline-block}
+.pm-lveff .pmv__label{font:500 14px/1.5 var(--font-body);color:var(--text)}
+.pm-lveff .pmv__num{font-size:14px;line-height:1.5}
+.pm-lveff .pmv__unit,.pm-lveff .pmv__alt{font-size:12.5px;line-height:1.5}
+.pm-lveff .pmv__conv{font-size:12px;line-height:1.5;padding:0 4px}
+.pm-lveff .pmv__pending{
+  font:600 12px/1.4 var(--font-body);white-space:nowrap;padding:1px 5px;color:var(--muted);
+}
+.pm-fixed__group{flex:1 1 100%;display:flex;flex-direction:column;gap:5px}
+.pm-fixed__gt{font:600 12.5px/1.5 var(--font-body);letter-spacing:.02em}
+.pm-fixed__chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+
+.pprof__cell h3{font-size:15px}
+.pprof__fx li{font-size:14px;line-height:1.65}
+.pprof__fx li + li{margin-top:4px}
+.pprof__fx b{font-size:13.5px}
+.pprof__lv{font:600 12px/1.5 var(--font-body);padding:0 5px;letter-spacing:.03em}
+.pprof__unlock{font-size:12.5px;line-height:1.6}
+.pprof__note{font-size:13.5px}
+
+@media (max-width:900px){
+  .ptiles{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .ptile b{font-size:13.5px}
+  .pm-fixed__list{flex-basis:100%}
+}
+@media (max-width:560px){
+  .ptiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .ptile b{font-size:13px}
+  .pm-lveff{font-size:14.5px}
+  .pm-lveff .pmv__label{font-size:13.5px}
+  .pm-lveff .pmv__num{font-size:13.5px}
+}
+/* D-SL3 固定参数移出逐级表，每卡只在表格上方显示一次（沿用 .pm-lveff 内层字号规则） */
+.pm-lv > .pm-fixed-top{margin:10px 12px 12px}
+.pm-fixed-top .pm-fixed{margin-top:0}
+.pm-fixed__gt::before{content:none}
+#perk-cards[hidden]{display:none}
+
+/* ======================================================================
+   D-HN6（2026-12-24）特长页去框深化：分节标题带、说明卡与侧重块融底
+   对齐首页 D-HN4；技能瓷砖保留主动 / 被动的沙金与橙色块面以便点击选择。
+   原 .pnav 导航条（顶部粘性横条 / ≥1560px 右侧竖栏）规则随导航删除（2026-12-24）。
+   ====================================================================== */
+.psec__band{background:none;border-bottom:1px solid rgba(154,125,69,.18)}
+.psgroup--passive .psgroup__head{background:none}
+.pcard{border:0;background:none;box-shadow:none}
+.pcard:target{border:0;box-shadow:none}
+.pm-title{background:none;border-bottom-color:rgba(154,125,69,.22)}
+.pprof__cell{border:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
+.pcards-hint{border:0;background:none}
+
+/* D-HN6 外层补齐：分节外壳与子块贴齐页面基线 */
+.psec{border:0;background:none;box-shadow:none;padding:0}
+.psec > .psgroup,.psec > .pcard,.psec > .pprof{margin-left:0;margin-right:0}
+.psec > .psec__band{margin:0}
+
+/* D-HN6 分组标题去底色 */
+.psgroup__head{border:0;background:none;box-shadow:none;padding-left:0}
+
+/* D-HN7 特长页专属背景（官方特长图标淡纹）+ 单层分节外框 */
+body.page-perks{
+  background:
+    linear-gradient(180deg,rgba(16,13,9,.72) 0%,rgba(16,13,9,.56) 26%,rgba(16,13,9,.80) 70%,#100D09 100%),
+    url("../img/pg-perks.webp") center/cover no-repeat fixed,
+    #100D09;
+}
+.psec{border:1px solid rgba(154,125,69,.24);background:rgba(15,12,9,.52);padding:0 0 14px}

@@ -8,7 +8,7 @@
 @media (min-width:1240px){.rs{margin-left:0}}
 
 /* —— 主体两栏 —— */
-.rs-grid{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px;
+.rs-grid{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px;
   transition:grid-template-columns calc(var(--fast)*1.5) var(--ease)}
 .rs-grid.is-collapsed{grid-template-columns:minmax(34px,34px) minmax(0,1fr)}
 .rs-grid > *{min-width:0}
@@ -54,7 +54,7 @@
 .rm-title{margin:0;padding:10px 18px;background:#0c0a07;border-bottom:1px solid var(--frame);
   display:flex;align-items:center;gap:12px}
 .rm-title h2{margin:0;font:700 clamp(1.15rem,2.2vw,1.5rem)/1.3 var(--font-body);letter-spacing:.03em;color:var(--text)}
-.rm-title h2 span{color:var(--muted);font-weight:600;font-size:.7em;margin-right:.45em;letter-spacing:.08em}
+.rm-title h2 span{color:var(--muted);font-weight:600;font-size:.7em;margin-left:.45em;letter-spacing:.08em}
 .rm-type{margin-left:auto;flex:none;padding:2px 10px;border:1px solid var(--frame-hi);background:var(--panel);
   font:700 12px/1.6 var(--font-body);letter-spacing:.1em;color:var(--text)}
 .rm-type.is-basic{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
@@ -137,7 +137,11 @@ dl.rm-numlist{margin:0;padding:4px 0;display:grid;grid-template-columns:repeat(a
   .rslist{display:flex;gap:8px;max-height:none;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px}
   .rsgroup{display:flex;gap:8px;align-items:center;flex:none}
   .rsgroup + .rsgroup{margin-top:0;padding-left:8px;border-left:1px solid var(--frame)}
-  .rsgroup__head{flex:none;margin:0}
+  .rsgroup__head{flex:none;width:auto;margin:0}
+  .rsgroup__body{display:flex;gap:8px;align-items:center;min-width:0}
+  .rsgroupsub{display:flex;gap:8px;align-items:center;flex:none}
+  .rsgroupsub + .rsgroupsub{margin-top:0}
+  .rsgroupsub__body{display:flex;gap:8px;align-items:center}
   .rsgroup__desc{display:none}
   .rsitems{flex-direction:row}
   .rsitem{flex:none;width:auto;min-height:44px}
@@ -153,4 +157,427 @@ dl.rm-numlist{margin:0;padding:4px 0;display:grid;grid-template-columns:repeat(a
 }
 @media (prefers-reduced-motion:reduce){
   .rsitem,.rs-grid,.rslist__body{transition:none}
+}
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：左栏 / 右栏 / 标题带 / 摘要板 / 信息板 / 芯片
+   ====================================================================== */
+.rslist{
+  background:linear-gradient(180deg,#1D1812 0%,#13100C 100%);
+  border-color:rgba(154,125,69,.42);
+  box-shadow:var(--shadow-card);
+}
+.rsgroup__head{
+  background:linear-gradient(90deg,rgba(84,52,25,.85) 0%,rgba(56,42,28,.32) 55%,rgba(56,42,28,0) 100%);
+  letter-spacing:.06em;
+}
+.rsitem{
+  background:linear-gradient(90deg,rgba(48,29,18,.92) 0%,rgba(36,25,17,.88) 55%,rgba(28,22,16,.92) 100%);
+  border-color:rgba(120,72,42,.72);
+}
+.rsitem:hover{
+  border-color:var(--frame-hi);
+  background:linear-gradient(90deg,rgba(64,38,21,.95) 0%,rgba(44,30,20,.92) 55%,rgba(34,26,18,.95) 100%);
+}
+.rsitem.is-on{
+  border-color:var(--orange);
+  background:linear-gradient(90deg,#6C3013 0%,#452314 55%,#241A12 100%);
+  box-shadow:inset 3px 0 0 var(--orange),0 0 0 1px rgba(255,154,42,.16),0 8px 18px rgba(0,0,0,.32);
+}
+
+.rsmain{
+  background:linear-gradient(180deg,#1C1712 0%,#13100C 100%);
+  border-color:rgba(154,125,69,.42);
+  box-shadow:var(--shadow-card);
+}
+.rm-title{
+  position:relative;
+  background:linear-gradient(90deg,#271D12 0%,#17130E 58%,#12100C 100%);
+  border-bottom-color:rgba(154,125,69,.4);
+}
+.rm-title::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--orange),rgba(255,154,42,.18));
+}
+.rm-type{
+  background:linear-gradient(180deg,rgba(62,50,35,.9),rgba(40,32,23,.9));
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.06);
+}
+
+.rm-stage{
+  background:
+    radial-gradient(ellipse at 10% 50%,rgba(255,154,42,.16) 0%,rgba(255,154,42,.04) 46%,rgba(12,10,7,0) 72%),
+    linear-gradient(180deg,#1D1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.42);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.rm-stage img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,154,42,.14))}
+.rm-stage .rm-stage__ico{
+  background:radial-gradient(circle at 50% 35%,rgba(255,154,42,.22),rgba(255,154,42,.05) 60%,#12100C 78%);
+  border-color:rgba(154,125,69,.55);
+}
+
+.rm-info,.rm-num,.rm-biomes{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.rm-info__cap,.rm-num__cap,.rm-biomes__cap{
+  background:linear-gradient(90deg,rgba(255,154,42,.11) 0%,rgba(255,154,42,0) 70%);
+  border-bottom-color:rgba(154,125,69,.4);
+}
+.rm-numlist dd{text-shadow:0 0 14px rgba(255,201,77,.2)}
+.chip{
+  background:linear-gradient(180deg,rgba(48,39,28,.9),rgba(30,24,18,.9));
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.chip--rich{background:linear-gradient(180deg,rgba(84,50,20,.65),rgba(44,28,14,.7))}
+.rsv-biome{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.rsnote{border-left:2px solid rgba(154,125,69,.5);padding-left:10px}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（.rs 交互图鉴共用：左栏 + 右栏 A/B 结构）
+   ====================================================================== */
+
+/* 左栏：固定 264px，只留中文条目名（15px），分组计数与说明 ≥12.5px */
+.rs-grid{grid-template-columns:minmax(264px,264px) minmax(0,1fr)}
+.rs-grid.is-collapsed .rslist__body{width:248px}
+.rsgroup__head{padding:8px 10px;margin:2px 2px 8px;letter-spacing:.03em}
+.rsgroup__head b{font-size:15.5px;line-height:1.3;font-family:var(--font-body)}
+.rsgroup__head span{font:400 12.5px/1.3 var(--font-body);letter-spacing:0;flex:none}
+.rsgroup__desc{font:400 12.5px/1.6 var(--font-body);color:var(--muted)}
+.rslist .rsgroup__sub{
+  font:600 13px/1.45 var(--font-body);letter-spacing:.02em;
+  padding:5px 10px;margin:8px 2px 5px;gap:6px;min-width:0;
+}
+.rslist .rsgroup__sub span{
+  margin-left:auto;min-width:0;max-width:62%;
+  font:400 12px/1.3 var(--font-body);letter-spacing:0;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rsitem{min-height:42px;padding:8px 10px;gap:9px;align-items:center}
+.rsitem .rsitem__name{flex:1;min-width:0;display:block}
+.rsitem .rsitem__name b{
+  display:block;font:600 15px/1.4 var(--font-body);letter-spacing:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rsitem img{width:28px;height:28px}
+
+/* 右栏：去 520px 硬撑高度，标题与速览字号抬升 */
+.rsmain{min-height:0;padding:0 0 16px}
+.rm-title{padding:12px 18px}
+.rm-title h2{font-size:clamp(1.32rem,2.1vw,1.65rem);line-height:1.3}
+.rm-title h2 span{font-size:.78em;letter-spacing:.04em}
+.rm-type{font-size:12.5px}
+.rm-stage{margin:14px 18px 0;padding:14px 16px;gap:16px}
+.rm-sum p{font-size:15.5px;line-height:1.8}
+.rm-info__cap,.rm-num__cap,.rm-biomes__cap{font-size:13.5px;padding:9px 12px;letter-spacing:.05em}
+.rm-info__cap span,.rm-num__cap span,.rm-biomes__cap span{font-size:12.5px}
+.rm-row{padding:8px 12px;gap:10px}
+.rm-row dt{font-size:14px;line-height:1.65}
+.rm-row dd{font-size:14.5px;line-height:1.65}
+.rm-numlist dt{font-size:12.5px}
+.rm-numlist dd{font-size:15px}
+.rm-numlist dd small{font-size:12.5px;margin-top:2px}
+.chip{font-size:13px;line-height:1.7}
+.rm-src{font-size:12.5px;line-height:1.65}
+
+/* B 类：纯长文限宽单栏（外框不硬撑，宽表导读可用 --wide 通栏） */
+.rsb{max-width:750px}
+.rsb--wide{max-width:none}
+
+/* A 类：右栏内双栏 = 左正文主栏 + 右内栏（速览/碎块 + 本篇目录） */
+.rmdual{margin:14px 18px 0;display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:14px;align-items:start}
+.rmdual__main,.rmdual__side{min-width:0}
+.rmdual .rmdual__main > *,.rmdual .rmdual__side > *{margin-left:0;margin-right:0;margin-top:0}
+.rmdual .rmdual__main > * + *,.rmdual .rmdual__side > * + *{margin-top:12px}
+.rmdual__side dl.rm-numlist{grid-template-columns:minmax(0,1fr)}
+.rmdual__side .rm-numlist > div{padding:7px 12px}
+.rmdual__side .rm-row{padding:8px 11px}
+.rmdual__side .rm-row dt{width:4em;font-size:13.5px}
+.rmdual__side .rm-row dd{font-size:14px}
+.rmdual__side .chip{font-size:12.5px;padding:1px 8px}
+.rmdual__side .mm-pick{gap:6px 10px;padding:9px 12px}
+.rmdual__side .mm-pick button{min-width:30px;padding:2px 8px;font-size:13px}
+.rmdual__side .mm-pick__lab{font-size:13px}
+.rmdual__side .mm-quota__obj{font-size:16px}
+
+/* 「本篇目录」小卡（nav.js 生成按钮条目） */
+.rmtoc{
+  margin:0;padding:0;border:1px solid rgba(154,125,69,.38);
+  background:linear-gradient(180deg,rgba(30,24,17,.88),rgba(18,14,10,.92));
+}
+.rmtoc[hidden]{display:none}
+.rmtoc__cap{
+  margin:0;padding:8px 12px;border-bottom:1px solid var(--frame);
+  font:700 13px/1.35 var(--font-body);letter-spacing:.04em;color:var(--orange-2);
+}
+.rmtoc__cap span{margin-left:6px;font:400 12px/1 var(--font-body);color:var(--muted)}
+.rmtoc__list{list-style:none;margin:0;padding:5px 0;display:flex;flex-direction:column}
+.rmtoc__list li{margin:0;padding:0}
+.rmtoc__list button{
+  display:block;width:100%;border:0;border-left:2px solid transparent;background:none;
+  padding:6px 11px;text-align:left;font:400 13px/1.5 var(--font-body);color:var(--muted);
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.rmtoc__list button:hover{color:var(--text);background:rgba(255,154,42,.06)}
+.rmtoc__list button.is-cur{
+  color:var(--orange-2);border-left-color:var(--orange);background:rgba(255,154,42,.09);
+}
+.rmtoc__list button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.rmtoc__list button{transition:none}}
+
+/* 内双栏在窄于 1180px 视口（右栏内宽不足以并排 256px 侧栏）退回单栏，碎块放正文上方 */
+@media (max-width:1179px){
+  .rmdual{grid-template-columns:minmax(0,1fr)}
+  .rmdual__side{order:-1}
+}
+@media (max-width:900px){
+  .rs-grid,.rs-grid.is-collapsed{grid-template-columns:minmax(0,1fr)}
+  .rs-grid.is-collapsed .rslist__body{width:auto}
+  .rslist .rsgroup__sub{width:auto;margin:0;padding:0 6px}
+  .rslist .rsgroup__sub span{display:none}
+}
+@media (max-width:560px){
+  .rm-title{padding:10px 12px}
+  .rm-title h2{font-size:1.3rem}
+  .rm-title h2 span{font-size:.82em}
+  .rm-stage{margin:10px 12px 0;padding:12px}
+  .rm-sum p{font-size:15px}
+  .rmdual{margin:12px 12px 0;gap:10px}
+  .rsb .wl,.rsb .wl-hero{margin-left:12px;margin-right:12px}
+}
+
+/* ======================================================================
+   D-TD2 移动端左栏纵向限高修正（2026-12-23）
+   修复：可折叠改造在 .rslist 内新增 .rslist__body 总容器后，原 ≤900px 把
+   .rslist 设为横向 flex 导致分组头纵排、条目横向溢出重叠。
+   现统一为限高纵向滚动列表（≤900px 分组强制展开，纵向滚浏览不打断正文）。
+   ====================================================================== */
+@media (max-width:900px){
+  .rslist,.rs-grid.is-collapsed .rslist{
+    display:block;position:static;max-height:260px;max-width:100%;
+    overflow-y:auto;overflow-x:hidden;padding:6px 8px 8px;
+  }
+  .rslist__body,.rs-grid.is-collapsed .rslist__body{
+    display:block;width:auto;opacity:1;pointer-events:auto;transition:none;
+  }
+  .rsgroup{display:block;width:100%}
+  .rsgroup + .rsgroup{margin-top:6px;padding-left:0;border-left:0;border-top:1px solid rgba(84,69,46,.5);padding-top:4px}
+  .rslist .rsgroup__head{width:auto;margin:2px 2px 6px;padding:7px 10px}
+  .rsgroup__body{display:block;width:100%}
+  .rslist .rsgroup__sub{width:auto;margin:6px 2px 4px;padding:5px 10px}
+  .rslist .rsgroup__sub span{display:block}
+  .rsgroupsub__body{display:block;width:100%}
+  .rslist .rsitem{width:100%;flex:none;min-height:40px;padding:7px 10px}
+  .rslist .rsitem img{width:26px;height:26px}
+}
+
+/* A 类内栏卡片标题：中文小标题一行、说明文字独立副行，避免半句折行 */
+.rmdual__side .rm-info__cap span,
+.rmdual__side .rm-num__cap span,
+.rmdual__side .mm-cap span,
+.rmdual__side .db-rel__cap span{
+  display:block;margin-left:0;margin-top:3px;font-size:12px;line-height:1.45;letter-spacing:0;
+}
+
+/* ======================================================================
+   D-TD3 移动端 .rs 左栏高优先级补丁（压过 .ms/.sr/.rl/.db .rslist 的 max-height:none
+   以及原 ≤900px 的 .rsitems 横向排布、.rsgroupsub 横向排布）
+   ====================================================================== */
+@media (max-width:900px){
+  .rs-grid .rslist.rslist,.rs-grid.is-collapsed .rslist.rslist{
+    display:block;position:static;max-height:260px;max-width:100%;
+    overflow-y:auto;overflow-x:hidden;padding:6px 8px 8px;
+  }
+  .rs-grid > .rslist > .rslist__body{
+    display:block;width:auto;opacity:1;pointer-events:auto;transition:none;
+  }
+  .rs-grid .rsgroup{display:block;width:100%}
+  .rs-grid .rsgroup__body{display:block;width:100%}
+  .rs-grid .rsgroupsub{display:block;width:100%}
+  .rs-grid .rsgroupsub + .rsgroupsub{margin-top:0}
+  .rs-grid .rsgroupsub__body{display:block;width:100%}
+  .rs-grid .rsitems{flex-direction:column;gap:5px}
+  .rs-grid .rsitem{flex:none;width:100%;min-height:40px;padding:7px 10px}
+  .rs-grid .rsitem img{width:26px;height:26px}
+}
+
+/* ======================================================================
+   D-SL8 职业 / 太空钻台左栏试点：去掉重边框按钮节奏，改成轻量列表行。
+   只作用于 .rl / .sr，其他长列表页暂沿用原框体。
+   ====================================================================== */
+.rl .rslist:not(.is-collapsed),
+.sr .rslist:not(.is-collapsed){padding:0}
+.rl .rslist .rslist__body,
+.sr .rslist .rslist__body{padding:8px 10px 10px}
+
+.rl .railtoggle,
+.sr .railtoggle{
+  height:auto;margin:0;padding:10px 12px 9px;
+  border:0;border-bottom:1px solid rgba(154,125,69,.28);
+  background:linear-gradient(180deg,#1D1812 0%,#17130E 100%);box-shadow:none;
+}
+.rl .railtoggle__mark,
+.sr .railtoggle__mark{display:none}
+.rl .railtoggle__label,
+.sr .railtoggle__label{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.rl .railtoggle[aria-expanded="true"],
+.sr .railtoggle[aria-expanded="true"]{box-shadow:none}
+
+.rl .rslead,
+.sr .rslead{margin-bottom:10px}
+.rl .rsgroup + .rsgroup,
+.sr .rsgroup + .rsgroup{margin-top:12px}
+.rl .rsgroup__head,
+.sr .rsgroup__head{
+  margin:0 0 4px;padding:4px 8px;
+  border-left:0;background:none;
+}
+.rl .rsgroup__head b,
+.sr .rsgroup__head b{
+  font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);
+}
+.rl .rsgroup__head .rgroup__chev,
+.sr .rsgroup__head .rgroup__chev{width:12px;height:12px}
+
+.rl .rsitems,
+.sr .rsitems{gap:1px}
+.rl .rslist .rsitem,
+.sr .rslist .rsitem{
+  --row:var(--orange);
+  min-height:40px;padding:7px 9px;gap:10px;
+  border:1px solid transparent;background:transparent;box-shadow:none;
+}
+.rl .rslist .rsitem{--row:var(--cls,var(--orange))}
+.rl .rslist .rsitem b,
+.sr .rslist .rsitem b{
+  font-size:15.5px;font-weight:600;color:rgba(245,237,222,.86);
+}
+.rl .rslist .rsitem:hover,
+.sr .rslist .rsitem:hover{
+  border-color:transparent;
+  background:rgba(255,154,42,.07);
+  box-shadow:none;transform:none;
+}
+.rl .rslist .rsitem.is-on,
+.sr .rslist .rsitem.is-on{
+  border-color:transparent;
+  background:linear-gradient(90deg,rgba(255,154,42,.14),rgba(255,154,42,.035) 68%,transparent);
+  box-shadow:inset 2px 0 0 var(--row);
+}
+.rl .rslist .rsitem.is-on b,
+.sr .rslist .rsitem.is-on b{color:var(--row)}
+.sr .rslist .rsitem .rsitem__glyph{
+  border:0;background:transparent;
+}
+
+@media (max-width:900px){
+  .rl .rslist:not(.is-collapsed),
+  .sr .rslist:not(.is-collapsed){padding:0}
+  .rl .rslist .rslist__body,
+  .sr .rslist .rslist__body{padding:6px 8px 8px}
+  .rl .rslead,
+  .sr .rslead{margin-bottom:4px}
+  .rl .rsgroup + .rsgroup,
+  .sr .rsgroup + .rsgroup{margin-top:6px}
+}
+
+/* ======================================================================
+   D-HN6（2026-12-24）内容页去框深化：左栏行与正文外层容器融入页面底
+   对齐首页 D-HN4：列表项、分组头、摘要带、数据板、目录不再各自成盒；
+   表格、图片、提示块等具体内容块保留原有细框。
+   ====================================================================== */
+.rs .rslist{background:none;border:0;box-shadow:none;padding-left:0;padding-right:0}
+.rs .rslist .rsgroup__head{background:none;border:0;box-shadow:none;padding:6px 8px;margin:6px 0 4px}
+.rs .rslist .rsitem{background:none;border:0;border-left:2px solid transparent;box-shadow:none;border-radius:0}
+.rs .rslist .rsitem:hover{background:rgba(255,154,42,.06);border-left-color:rgba(255,154,42,.35);border-color:transparent;border-left-color:rgba(255,154,42,.35)}
+.rs .rslist .rsitem.is-on{background:linear-gradient(90deg,rgba(255,154,42,.16),rgba(255,154,42,.03) 68%,transparent);border-left-color:var(--orange);box-shadow:none}
+.rs .rm-stage{border:0;background:none;box-shadow:none}
+.rs .rm-info,.rs .rm-num,.rs .rm-biomes{border:0;background:none;box-shadow:none}
+.rs .rm-info__cap,.rs .rm-num__cap,.rs .rm-biomes__cap{background:none;border-bottom:1px solid rgba(154,125,69,.22);padding-left:0;padding-right:0}
+.rs .rmtoc{border:0;background:none;box-shadow:none}
+.rs .rmtoc__cap{background:none;border-bottom-color:rgba(154,125,69,.22)}
+
+/* D-HN6 外层补齐：右主与标题带去框 */
+.rs .rsmain{border:0;background:none;box-shadow:none}
+.rs .rm-title{background:none;border-bottom:0}
+
+.rs .rslist .rsitem{box-sizing:border-box}
+
+@media (max-width:900px){
+  .rs .rslist{padding:8px}
+}
+
+.rs .rslist .rsgroup__sub{margin-left:0;margin-right:0;width:auto}
+
+/* D-HN6 职业 / 钻台左栏顶导览行去底框 */
+.rl .railtoggle,.sr .railtoggle{background:none;border:0}
+
+/* D-HN7 单层外框：右侧内容栏整体框住 */
+.rs .rsmain{border:1px solid rgba(154,125,69,.24);background:rgba(15,12,9,.50)}
+
+/* ======================================================================
+   D-HN8（2026-12-24）左栏大外框：给可滚动目录一个明确边界
+   只框最外层目录容器，内部条目仍保持 D-HN6 的轻量行。
+   ====================================================================== */
+.rs .rslist{
+  background:linear-gradient(180deg,#1D1813 0%,#14110D 100%);
+  border:1px solid rgba(154,125,69,.38);
+  box-shadow:none;
+  padding:0 8px 10px;
+}
+/* 目录吸顶条与栏底同色，滚动时条目不会从标题后透出来 */
+.rs .railtoggle{background:#1B1712}
+.rs .railtoggle:hover{background:#231D16}
+@media (max-width:900px){.rs .rslist{padding:6px 8px 8px}}
+
+/* ======================================================================
+   D-HN9（2026-12-24）去掉 D-HN8 左栏大外框与实色底，保留加宽列宽
+   ====================================================================== */
+.rs .rslist{
+  padding-left:0;
+  padding-right:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.rs .railtoggle,
+.rs .railtoggle:hover{background:none}
+@media (max-width:900px){
+  .rs .rslist{padding:6px 8px 8px}
+}
+
+/* ======================================================================
+   D-HN10（2026-12-24）恢复可滚动目录左边栏的大外框与有色底
+   用户澄清：像「战斗」这样的左侧目录，要把整个左边栏框住才看得出边界。
+   只作用于战斗 / 任务 / 地形和资源 / 生物图鉴；职业与太空钻台左栏保持 D-HN9。
+   ====================================================================== */
+body.page-damage .rslist,
+body.page-missions .rslist,
+body.page-resguide .rslist,
+body.page-bestiary .bslist{
+  background:linear-gradient(180deg,#231C14 0%,#17130E 100%);
+  border:1px solid rgba(184,148,86,.55);
+  box-shadow:none;
+  padding:0 8px 10px;
+}
+body.page-damage .railtoggle,
+body.page-missions .railtoggle,
+body.page-resguide .railtoggle,
+body.page-bestiary .railtoggle{background:#1D1812}
+body.page-damage .railtoggle:hover,
+body.page-missions .railtoggle:hover,
+body.page-resguide .railtoggle:hover,
+body.page-bestiary .railtoggle:hover{background:#272017}
+@media (max-width:900px){
+  body.page-damage .rslist,
+  body.page-missions .rslist,
+  body.page-resguide .rslist,
+  body.page-bestiary .bslist{padding:6px 8px 8px}
 }

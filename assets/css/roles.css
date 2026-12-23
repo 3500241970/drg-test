@@ -6,10 +6,10 @@
 .rl .rslist{max-height:min(82vh,820px)}
 .rl .rsgroup__head{border-left-color:var(--gold)}
 
-/* 职业强调色：侦察兵蓝 / 工程师橙 / 钻机手金 / 枪手绿 */
+/* 职业强调色：侦察兵蓝 / 工程师红 / 钻机手金 / 枪手绿 */
 .rl .is-overview{--cls:#D9C87A}
 .rl .is-scout{--cls:#5EAAF2}
-.rl .is-engineer{--cls:#FF9A2A}
+.rl .is-engineer{--cls:#F05A47}
 .rl .is-driller{--cls:#FFC94D}
 .rl .is-gunner{--cls:#A8C85C}
 
@@ -22,7 +22,7 @@
 /* 标题角标：按职业着色 */
 .rl .rm-type.is-overview{border-color:rgba(217,200,122,.6);color:var(--gold)}
 .rl .rm-type.is-scout{border-color:rgba(94,170,242,.65);color:#8FC4F7}
-.rl .rm-type.is-engineer{border-color:rgba(255,154,42,.65);color:var(--orange-2)}
+.rl .rm-type.is-engineer{border-color:rgba(240,90,71,.65);color:#FF9A88}
 .rl .rm-type.is-driller{border-color:rgba(255,201,77,.65);color:var(--gold)}
 .rl .rm-type.is-gunner{border-color:rgba(168,200,92,.65);color:var(--good)}
 
@@ -82,3 +82,39 @@
 @media (prefers-reduced-motion:reduce){
   .rl .rsitem{transition:none}
 }
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：职业立绘框、装备芯片、台词
+   ====================================================================== */
+.rl .rl-portrait{
+  border-color:rgba(154,125,69,.5);
+  background:
+    radial-gradient(circle at 50% 36%,rgba(255,154,42,.20) 0%,rgba(255,154,42,.04) 46%,#0C0A07 78%);
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,154,42,.14));
+}
+.rl .rl-chip{
+  background:linear-gradient(180deg,#241D15 0%,#15110C 100%);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.rl .rl-quote{text-shadow:0 0 16px rgba(255,201,77,.18)}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（职业页速览 / 装备 chips / 台词）
+   ====================================================================== */
+.rl .rl-quote{font:600 13.5px/1.65 var(--font-mono)}
+.rl .rl-chip{font-size:14px;padding:5px 11px}
+.rl .rl-chip i{font-size:12.5px}
+.rl .rl-facts .rm-row dt{font-size:14px}
+.rl .rl-facts .rm-row dd{font-size:14.5px;line-height:1.7}
+.rl .rmdual__side .rl-facts .rm-row dt{width:4.5em;font-size:13.5px}
+.rl .rmdual__side .rl-facts .rm-row dd{font-size:14px}
+.rl .wl code{font-size:13.5px}
+.rl .wl .wl-tbl td:first-child{white-space:normal}
+
+/* ======================================================================
+   D-HN11（2026-12-24）职业页删除左侧目录，正文区通栏
+   顶部四职业选人屏承担切换；下方只保留 rsmain 单栏
+   ====================================================================== */
+.rl .rs-grid,
+.rl .rs-grid.is-collapsed{grid-template-columns:minmax(0,1fr);gap:0}
+

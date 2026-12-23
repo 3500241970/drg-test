@@ -33,7 +33,7 @@
 
   /* —— 字体：Impact 承担游戏感标题（数字/英文），中文用雅黑重字重 —— */
   --font-display:Impact,"Arial Narrow","Microsoft YaHei",sans-serif;
-  --font-body:"Microsoft YaHei","PingFang SC",sans-serif;
+  --font-body:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
   --font-mono:Consolas,"Courier New",monospace;
 
   /* —— 形状语言：斜切按钮 / 六边形芯片 / 直角面板 —— */
@@ -52,4 +52,21 @@
   --scan:repeating-linear-gradient(0deg,rgba(240,230,176,.03) 0 1px,transparent 1px 3px);
   --hexgrid:radial-gradient(circle at center,rgba(255,154,42,.05) 1.2px,transparent 1.4px);
   --shell:1280px;
+
+  /* —— 2026-12-22 视觉精修（D-V1～D-V5）：层次 / 光感 / 渐变 —— */
+  --bg-deep:#0B0906;
+  --line:rgba(154,125,69,.22);          /* 发丝线 */
+  --line-strong:rgba(154,125,69,.45);   /* 面板描边 */
+  --line-gold:rgba(217,200,122,.55);    /* 高亮描边 */
+  --frame-line:rgba(154,125,69,.42);    /* 主面板外框（=.rsmain / .rslist，全站含首页统一用这一级） */
+  --sheen:rgba(255,240,214,.07);        /* 面板顶部高光 */
+  --grad-panel:linear-gradient(180deg,#241E16 0%,#181410 100%);
+  --grad-panel-2:linear-gradient(180deg,#1B1611 0%,#13100C 100%);
+  --grad-band:linear-gradient(90deg,#2A1E12 0%,#17130E 62%,#14110D 100%);
+  --grad-orange:linear-gradient(135deg,#FFB44F 0%,#FF8C1A 100%);
+  --grad-gold:linear-gradient(135deg,#F6E9B0 0%,#D9C87A 50%,#B99B45 100%);
+  --shadow-card:inset 0 1px 0 rgba(255,240,214,.05),0 10px 24px rgba(0,0,0,.32);
+  --shadow-pop:inset 0 1px 0 rgba(255,240,214,.08),0 16px 36px rgba(0,0,0,.5);
+  --glow-o-soft:0 0 0 1px rgba(255,154,42,.3),0 8px 24px rgba(255,154,42,.15);
+  --glow-gold-soft:0 0 0 1px rgba(217,200,122,.22),0 10px 26px rgba(217,200,122,.1);
 }

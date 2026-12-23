@@ -64,3 +64,110 @@
   .wl-hero{margin:10px 12px 0}
   .wl-fig--right{float:none;width:auto;margin:10px 0 14px}
 }
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：Wiki 正文的层次、配图框、表格与台词块
+   ====================================================================== */
+.wl{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.wl h3{
+  padding-left:11px;
+  border-left:3px solid var(--orange);
+  text-shadow:0 0 18px rgba(255,154,42,.15);
+}
+.wl a{
+  color:var(--cyan-2);
+  border-bottom:1px dotted rgba(217,200,122,.55);
+  transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease);
+}
+.wl a:hover{color:var(--orange-2);border-bottom-color:var(--orange)}
+
+.wl-quote{
+  position:relative;
+  padding:10px 14px 9px 38px;
+  border:1px solid rgba(154,125,69,.35);border-left:3px solid var(--frame-hi);
+  background:linear-gradient(180deg,#17130E 0%,#100D0A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.03);
+}
+.wl-quote::before{
+  content:"“";position:absolute;left:12px;top:2px;
+  font:700 34px/1 Georgia,"Times New Roman",serif;color:rgba(255,154,42,.5);
+  pointer-events:none;
+}
+
+.wl-fig,.wl-hero{
+  border-color:rgba(154,125,69,.42);
+  background:linear-gradient(180deg,#14110D 0%,#0C0A07 100%);
+  padding:7px;
+  box-shadow:0 10px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,214,.04);
+}
+.wl-fig figcaption,.wl-hero figcaption{
+  padding:2px 3px 0;
+  color:var(--muted);
+}
+.wl-figrow .wl-fig{box-shadow:0 8px 18px rgba(0,0,0,.3)}
+
+.wl-tbl-wrap{
+  border-color:rgba(154,125,69,.42);
+  background:linear-gradient(180deg,#17130E 0%,#100D0A 100%);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+.wl-tbl th{
+  background:linear-gradient(180deg,#33291D 0%,#241D15 100%);
+  border-bottom-color:rgba(154,125,69,.5);
+}
+.wl-tbl tbody tr:nth-child(even) td{background:rgba(255,240,214,.018)}
+.wl-tbl tbody tr:hover td{background:rgba(255,154,42,.055)}
+.wl-tbl td{border-bottom-color:rgba(84,69,46,.5)}
+
+.wl-note{
+  border-color:rgba(154,125,69,.38);border-left:3px solid var(--orange);
+  background:linear-gradient(90deg,rgba(255,154,42,.10) 0%,rgba(255,154,42,.02) 55%,transparent 100%),#14110D;
+}
+.wl h4{letter-spacing:.05em}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（.wl Wiki 式长文）
+   ====================================================================== */
+.wl{font-size:15.5px;line-height:1.8;padding:16px 18px 10px}
+.wl p{margin:0 0 10px}
+.wl h3{font-size:18px;line-height:1.4;margin:20px 0 9px;padding-left:10px;letter-spacing:.03em}
+.wl h4{font-size:16px;line-height:1.5;margin:15px 0 6px}
+.wl ul,.wl ol{gap:6px;margin-bottom:12px}
+.wl li{line-height:1.75}
+.wl-quote{font-size:14.5px;line-height:1.8;padding:11px 14px}
+.wl-quote cite{font-size:12.5px}
+.wl-fig figcaption,.wl-hero figcaption{font-size:12.5px;line-height:1.6}
+.wl-figrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.wl-tbl-wrap{margin:8px 0 14px}
+.wl-tbl{font:400 14.5px/1.65 var(--font-body)}
+.wl-tbl caption{font-size:13px}
+.wl-tbl th{font:700 13.5px/1.5 var(--font-body);padding:8px 11px;letter-spacing:.02em;white-space:normal}
+.wl-tbl td{padding:8px 11px}
+.wl-tbl--num td:not(:first-child){font-size:13.5px;white-space:normal}
+.wl-note{font-size:14px;line-height:1.75}
+.wl code{font-size:13.5px}
+@media (max-width:560px){
+  .wl{font-size:15px;line-height:1.78;padding:12px 13px 8px}
+  .wl h3{font-size:16.5px}
+  .wl h4{font-size:15.5px}
+  .wl-tbl{font-size:14px}
+  .wl-tbl th{font-size:13px;padding:7px 9px}
+  .wl-tbl td{padding:7px 9px}
+}
+
+/* D-SL5 正文列表去默认灰圆点：普通列表靠缩进与间距分层，仅在提示要点框内保留六边形小标 */
+.wl ul{list-style:none;padding-left:0}
+.wl ul>li{margin:.38em 0}
+.wl li>ul{margin-top:4px;padding-left:1.1em}
+.wl li>ul>li{margin:.2em 0}
+.wl-note ul{padding-left:0}
+.wl-note ul>li{position:relative;padding-left:15px}
+.wl-note ul>li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:5px;background:var(--orange-2);clip-path:var(--hex)}
+
+/* D-HN6（2026-12-24）正文容器去框：长文直接落在页面底上，内部图片 / 表格 / 提示块保留细框 */
+.wl{border:0;background:none;box-shadow:none;padding:10px 0 6px}
+.wl-hero{border:0;background:none;padding:0}

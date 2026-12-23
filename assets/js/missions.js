@@ -35,7 +35,7 @@
       '<div class="rm-sum"><p>' + esc(item.summary) + "</p></div></div>";
   }
   function titleHtml(en, zh, tag, cls) {
-    return '<header class="rm-title"><h2><span>' + esc(en) + "</span>" + esc(zh) + "</h2>" +
+    return '<header class="rm-title"><h2>' + esc(zh) + "<span>" + esc(en) + "</span></h2>" +
       '<span class="rm-type ' + (cls || "") + '">' + esc(tag) + "</span></header>";
   }
   // —— 任务类型：配额面板（选长度 + 复杂度 → 对应配额与收益，D-MS3） ——
@@ -119,24 +119,28 @@
   function bodyHtml(item) {
     return item && item.body ? '<div class="wl">' + item.body + "</div>" : "";
   }
+  function dualHtml(mainHtml, sideHtml) {
+    return '<div class="rmdual"><div class="rmdual__main">' + mainHtml + '</div>' +
+      '<aside class="rmdual__side">' + sideHtml +
+      '<nav class="rmtoc" data-rmtoc aria-label="本篇目录" hidden></nav></aside></div>';
+  }
   function renderType(t) {
     var secs = (t.secondaries || []).map(function (s) { return '<span class="chip">' + esc(s) + "</span>"; }).join("");
+    var mainHtml = bodyHtml(t) + srcHtml(t.source);
+    var sideHtml = quotaPanel(t) +
+      '<section class="rm-info mm-sec"><p class="rm-info__cap">可用次要目标 <span>' + (t.secondaries || []).length + " 种 · 每局随机抽 1 种</span></p>" +
+      '<div class="mm-chips">' + secs + "</div></section>";
     return '<article class="rsmain__inner">' +
       titleHtml(t.en, t.zh, "任务类型", "is-basic") +
       stageHtml(t) +
-      quotaPanel(t) +
-      bodyHtml(t) +
-      '<section class="rm-info mm-sec"><p class="rm-info__cap">可用次要目标 <span>' + (t.secondaries || []).length + " 种 · 每局随机抽 1 种</span></p>" +
-      '<div class="mm-chips">' + secs + "</div></section>" +
-      srcHtml(t.source) +
+      dualHtml(mainHtml, sideHtml) +
       "</article>";
   }
   function renderDive(d) {
     return '<article class="rsmain__inner">' +
       titleHtml(d.en, d.zh, "深潜", "is-smelting") +
       stageHtml(d) +
-      bodyHtml(d) +
-      srcHtml(d.source) +
+      '<div class="rsb">' + bodyHtml(d) + srcHtml(d.source) + "</div>" +
       "</article>";
   }
   function renderMutator(m) {
@@ -147,25 +151,23 @@
     return '<article class="rsmain__inner">' +
       titleHtml(m.en, m.zh, tag, isWarn ? "is-warn" : "is-anom") +
       stageHtml(m) +
-      bodyHtml(m) +
-      srcHtml(m.source) +
+      '<div class="rsb">' + bodyHtml(m) + srcHtml(m.source) + "</div>" +
       "</article>";
   }
   function renderEvent(e) {
     return '<article class="rsmain__inner">' +
       titleHtml(e.en, e.zh, "随机事件", "is-special") +
       stageHtml(e) +
-      bodyHtml(e) +
-      srcHtml(e.source) +
+      '<div class="rsb">' + bodyHtml(e) + srcHtml(e.source) + "</div>" +
       "</article>";
   }
   function renderSeasonal(s) {
     return '<article class="rsmain__inner">' +
       titleHtml(s.en, s.zh, "季节事件", "is-hops") +
       stageHtml(s) +
-      bodyHtml(s) +
+      '<div class="rsb">' + bodyHtml(s) +
       (DATA.seasonal_note ? '<p class="mm-note mm-note--wide">' + esc(DATA.seasonal_note) + "</p>" : "") +
-      srcHtml(s.source) +
+      srcHtml(s.source) + "</div>" +
       "</article>";
   }
   function renderDoc(key) {
@@ -174,8 +176,8 @@
     return '<article class="rsmain__inner">' +
       titleHtml(h.en || "Hazard Bonus", h.zh || "危险加成", "机制", "") +
       (h.summary ? '<div class="rm-stage"><div class="rm-sum"><p>' + esc(h.summary) + "</p></div></div>" : "") +
-      bodyHtml(h) +
-      '<div class="mm-doc">' + aux + "</div></article>";
+      '<div class="rsb rsb--wide">' + bodyHtml(h) +
+      '<div class="mm-doc">' + aux + "</div></div></article>";
   }
 
   function reveal(b) {
@@ -229,6 +231,14 @@
   items.forEach(function (b) {
     b.addEventListener("click", function () { select(b.getAttribute("data-ms"), true); });
   });
+
+  // 首屏服务端渲染的默认条目同样要绑定配额面板，否则首次进入点长度 / 复杂度没反应
+  (function bindInitialQuota() {
+    var on = root.querySelector(".rsitem.is-on");
+    if (!on) return;
+    var entry = byKey[on.getAttribute("data-ms")];
+    if (entry && entry.kind === "type") bindQuota(main, entry.item);
+  })();
 
   function deepLink(key) {
     var go = function () {

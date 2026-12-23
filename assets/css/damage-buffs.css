@@ -7,19 +7,6 @@
 .db .rslist{max-height:min(80vh,780px)}
 @media (max-width:900px){.db .rslist{max-height:none}}
 
-/* —— 左栏：组内小节（四档伤害类型 / 三类状态效果） —— */
-.rsgroup__sub{display:flex;align-items:center;gap:7px;margin:8px 2px 6px;padding:0 10px;
-  font:600 11.5px/1.4 var(--font-body);letter-spacing:.08em;color:var(--muted)}
-.rsgroup__sub:first-child{margin-top:0}
-.rsgroup__sub::before{content:"";width:6px;height:6px;flex:none;background:var(--frame-hi);transform:rotate(45deg)}
-.rsgroup__sub--common::before{background:var(--orange)}
-.rsgroup__sub--uncommon::before{background:var(--cyan-2)}
-.rsgroup__sub--special::before{background:var(--gold)}
-.rsgroup__sub--other::before{background:#e0483a}
-.rsgroup__sub--elemental::before{background:#e0703a}
-.rsgroup__sub--control::before{background:var(--cyan-2)}
-.rsgroup__sub--player::before{background:var(--green-2)}
-.rsgroup__sub span{margin-left:auto;font:400 11px/1 var(--font-mono);color:var(--dim);letter-spacing:0}
 
 /* 无图标条目：六边形文字占位（与游戏 UI 图标同尺寸） */
 .rsitem__glyph{width:30px;height:30px;flex:none;display:grid;place-items:center;
@@ -36,6 +23,7 @@
 .rm-type.is-type{border-color:rgba(255,154,42,.6);color:var(--orange-2)}
 .rm-type.is-mech{border-color:rgba(94,170,214,.55);color:var(--cyan-2)}
 .rm-type.is-status{border-color:rgba(168,200,92,.55);color:var(--green-2)}
+.rm-type.is-risk{border-color:rgba(224,72,58,.6);color:#ff8274}
 
 /* —— 长文正文 —— */
 .db-long{padding:10px 14px 12px;font:400 13.5px/1.85 var(--font-body);color:var(--text);overflow-wrap:anywhere}
@@ -114,9 +102,6 @@ a.db-chip--src{border-color:rgba(94,170,214,.45);color:var(--cyan-2)}
 .db-mut__tbl td:not(:first-child){font-family:var(--font-mono);color:var(--gold);white-space:nowrap}
 
 /* —— 响应式 —— */
-@media (max-width:900px){
-  .rsgroup__sub{margin:0;padding:0 6px}
-}
 @media (max-width:560px){
   .rm-title{padding:8px 12px}
   .rm-stage{margin:10px 12px 0;padding:10px 12px}
@@ -130,3 +115,117 @@ a.db-chip--src{border-color:rgba(94,170,214,.45);color:var(--cyan-2)}
 @media (prefers-reduced-motion:reduce){
   .db-pick button,a.db-chip{transition:none}
 }
+
+/* ======================================================================
+   2026-12-22 视觉精修（D-V5）：关联/来源面板 / 缩放面板 / 数值格 / 突变表
+   ====================================================================== */
+.db-rel,.db-scale,.db-mut{
+  background:linear-gradient(180deg,#1C1711 0%,#12100C 100%);
+  border-color:rgba(154,125,69,.4);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.04);
+}
+.db-rel__cap,.db-cap,.db-mut__tbl p{
+  background:linear-gradient(90deg,rgba(255,154,42,.11) 0%,rgba(255,154,42,0) 70%);
+  border-bottom-color:rgba(154,125,69,.4);
+}
+.db-pick{border-bottom-color:rgba(154,125,69,.35)}
+.db-pick button{
+  background:linear-gradient(180deg,#2E2519 0%,#211A13 100%);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.db-pick button:hover{background:linear-gradient(180deg,#3E2D1B,#2A2017)}
+.db-pick button.is-on{
+  background:linear-gradient(180deg,#7A3A17,#4A2814);
+  box-shadow:0 0 0 1px rgba(255,154,42,.2),0 4px 12px rgba(0,0,0,.3);
+}
+.db-val{
+  background:linear-gradient(180deg,#241D15 0%,#17130E 100%);
+  border-color:rgba(154,125,69,.42);
+  box-shadow:inset 0 1px 0 rgba(255,240,214,.05);
+}
+.db-val__num{text-shadow:0 0 14px rgba(255,201,77,.22)}
+.db-mut__tbl{background:linear-gradient(180deg,#1A1510,#11100C);border-color:rgba(154,125,69,.4)}
+.db-mut__tbl tr:hover td{background:rgba(255,154,42,.05)}
+.db-long h3{letter-spacing:.04em}
+.db-long table.db-tbl th{background:linear-gradient(180deg,#33291D,#241D15);border-bottom-color:rgba(154,125,69,.5)}
+.db-long table.db-tbl tr:nth-child(even) td{background:rgba(255,240,214,.018)}
+.db-long table.db-tbl tr:hover td{background:rgba(255,154,42,.055)}
+a.db-chip{background:linear-gradient(180deg,#2C241A,#1E1812)}
+a.db-chip:hover{background:linear-gradient(180deg,#3E2B19,#281D14)}
+
+/* ======================================================================
+   D-TD 全局字号阶梯与框体密度（伤害和buff：.db-long + 关联 chips + 缩放面板）
+   ====================================================================== */
+.db-long{font-size:15.5px;line-height:1.8;padding:12px 16px 14px}
+.db-long h3{font-size:18px;line-height:1.4;margin:18px 0 8px;letter-spacing:.03em}
+.db-long p{margin-bottom:10px}
+.db-long ul,.db-long ol{gap:5px;margin-bottom:12px}
+.db-long table.db-tbl{
+  display:block;max-width:100%;overflow-x:auto;
+  font-size:14.5px;line-height:1.65;
+}
+.db-long table.db-tbl th{font:700 13.5px/1.5 var(--font-body);padding:7px 10px;white-space:normal}
+.db-long table.db-tbl td{padding:7px 10px}
+.db-long table.db-tbl td:not(:first-child){font-family:var(--font-body);font-size:14px;white-space:normal}
+.db-rel__cap{font-size:13.5px;padding:9px 12px;letter-spacing:.05em}
+.db-rel__cap span{font-size:12.5px}
+.db-rel__body{padding:10px 12px 12px;gap:9px}
+.db-rel__lab{font-size:13px}
+a.db-chip{font-size:13px;line-height:1.65;padding:2px 9px}
+.rmdual__side a.db-chip{font-size:12.5px;padding:2px 8px}
+.db-cap{font-size:13.5px;padding:9px 12px}
+.db-cap span{font-size:12.5px}
+.db-pick__lab{font-size:13.5px}
+.db-pick button{font-size:13px;padding:4px 10px;min-width:36px}
+.db-val{padding:9px 11px 10px}
+.db-val__lab{font-size:12.5px;color:var(--muted)}
+.db-val__num{font-size:20px;margin-top:4px}
+.db-scale__hint{font-size:13.5px;line-height:1.7;color:var(--muted)}
+.db-mut h4{font-size:15px}
+.db-mut h4 span{font-size:12px}
+.db-mut > p{font-size:14px;line-height:1.7}
+.db-mut__tbl th,.db-mut__tbl td{padding:7px 10px;font-size:13.5px}
+.db-mut__tbl th{font-size:12.5px}
+.db-mut__tbl td:not(:first-child){font-size:13.5px}
+.db-mut__tbl p{font-size:13.5px}
+.db-mut__tbl p span{font-size:12px}
+@media (max-width:560px){
+  .db-long{font-size:15px;padding:10px 13px 12px}
+  .db-long h3{font-size:16.5px}
+}
+
+/* ======================================================================
+   D-DB17～D-DB22 三组扁平分类与合页小节（去掉二级小节，合页内 h3 为大节 / h4 为节内子点）
+   ====================================================================== */
+.db-long h4{margin:12px 0 6px;font:700 15.5px/1.5 var(--font-body);color:var(--gold);letter-spacing:.02em}
+.db-long h3 + h4{margin-top:6px}
+.db-long h3{scroll-margin-top:72px}
+@media (max-width:560px){.db-long h4{font-size:15.5px}}
+
+/* ======================================================================
+   D-DB24 护甲三档徽章卡（轻型 / 重型 / 不可破坏，徽章取自官方矿工手册截图）
+   ====================================================================== */
+.armor-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:10px;margin:10px 0 14px}
+.armor-card{display:flex;flex-direction:column;gap:6px;padding:12px 13px 13px;
+  border:1px solid rgba(154,125,69,.32);border-top:2px solid rgba(216,192,137,.55);
+  background:linear-gradient(180deg,rgba(44,36,26,.72),rgba(24,19,13,.85))}
+.armor-card--heavy{border-top-color:rgba(232,162,77,.78)}
+.armor-card--unbreakable{border-top-color:rgba(224,122,95,.82)}
+.armor-card img{width:38px;height:44px;object-fit:contain;margin-bottom:2px;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.armor-card h4{margin:0!important;font:700 16px/1.4 var(--font-body)!important;color:var(--text)!important}
+.armor-card p{margin:0;font-size:13.5px;line-height:1.74;color:rgba(233,224,203,.88)}
+@media (max-width:560px){.armor-card p{font-size:13px}}
+
+/* D-SL5 正文列表去默认灰圆点 */
+.db-long ul{list-style:none;padding-left:0}
+.db-long ul>li{margin:.38em 0}
+.db-long li>ul{margin-top:4px;padding-left:1.1em}
+.db-long li>ul>li{margin:.2em 0}
+
+/* D-SL7 缩放面板动态说明横跨全部倍率卡，不再被 grid 压进单列 */
+.db-scale__out>.db-scale__hint{grid-column:1/-1;padding-left:0;padding-right:0;margin-top:2px}
+
+/* D-HN6（2026-12-24）战斗页去框深化：缩放面板与关联块外框融底，数值小卡保留 */
+.db-scale,.db-rel{border:0;background:none}
+.db-cap,.db-rel__cap{background:none;border-bottom-color:rgba(154,125,69,.22)}

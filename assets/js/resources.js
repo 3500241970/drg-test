@@ -12,6 +12,7 @@
   var byBio = {};
   (DATA.biomes || []).forEach(function (b) { byBio[b.id] = b; });
   var MECH = DATA.mech || {};
+  var MAP = DATA.map || null;
 
   var main = root.querySelector("[data-rs-main]");
   var items = Array.prototype.slice.call(root.querySelectorAll(".rsitem"));
@@ -35,7 +36,7 @@
       '" target="_blank" rel="noopener">官方维基 ↗</a></p>';
   }
   function titleHtml(en, zh, tag, cls) {
-    return '<header class="rm-title"><h2><span>' + esc(en) + "</span>" + esc(zh) + "</h2>" +
+    return '<header class="rm-title"><h2>' + esc(zh) + "<span>" + esc(en) + "</span></h2>" +
       '<span class="rm-type ' + (cls || "") + '">' + esc(tag) + "</span></header>";
   }
   function stageHtml(icon, summary) {
@@ -55,6 +56,12 @@
     return item && item.body ? '<div class="wl">' + item.body + "</div>" : "";
   }
 
+  function dualHtml(mainHtml, sideHtml) {
+    return '<div class="rmdual"><div class="rmdual__main">' + mainHtml + '</div>' +
+      '<aside class="rmdual__side">' + sideHtml +
+      '<nav class="rmtoc" data-rmtoc aria-label="本篇目录" hidden></nav></aside></div>';
+  }
+
   // 资源条目（D-TR11：速查条 = 图标 + 一句话 + 关键数字铭牌 + 富集生态区 chips；下方长文 + 实景图）
   function render(e) {
     var nums = (e.numbers || []).map(function (n) {
@@ -70,13 +77,13 @@
         ((b.scarce || []).length ? '<div class="rm-biomes__line"><span class="rm-biomes__lab">稀少</span>' + chips(b.scarce, "chip--poor") + "</div>" : "") +
         "</div></section>";
     }
+    var mainHtml = bodyHtml(e) + srcHtml(e.source, "Resources");
+    var sideHtml = (nums ? '<section class="rm-num"><p class="rm-num__cap">关键数字 <span>只收影响决策的</span></p><dl class="rm-numlist">' + nums + "</dl></section>" : "") + biomes;
+    var inner = sideHtml ? dualHtml(mainHtml, sideHtml) : '<div class="rsb">' + mainHtml + "</div>";
     return '<article class="rsmain__inner">' +
       titleHtml(e.en, e.zh, GROUP_LABEL[e.group] || "", GROUP_TYPE_CLASS[e.group] || "") +
       stageHtml(e.icon, e.summary) +
-      (nums ? '<section class="rm-num"><p class="rm-num__cap">关键数字 <span>只收影响决策的 · 全部对官方维基核证</span></p><dl class="rm-numlist">' + nums + "</dl></section>" : "") +
-      biomes +
-      bodyHtml(e) +
-      srcHtml(e.source, "Resources") +
+      inner +
       "</article>";
   }
 
@@ -84,21 +91,37 @@
   function renderBiome(b) {
     var hero = b.preview ? '<figure class="wl-hero"><img src="assets/' + esc(b.preview) + '" alt="" loading="lazy">' +
       (b.previewCap ? "<figcaption>" + esc(b.previewCap) + "</figcaption>" : "") + "</figure>" : "";
+    var back = '<a class="hxm-back" href="#biome-map" data-hxm-locate="' + esc(b.id) +
+      '">← 在霍克斯星地图上查看</a>';
     return '<article class="rsmain__inner">' +
       titleHtml(b.en, b.zh, "生态区", "is-special") +
       biomeStage(b) +
+      back +
       hero +
-      bodyHtml(b) +
-      srcHtml(b.source, "Hoxxes") +
+      '<div class="rsb">' + bodyHtml(b) + srcHtml(b.source, "Hoxxes") + "</div>" +
       "</article>";
   }
 
+  // 顶部霍克斯星交互星图（D-HM3～D-HM7；D-SRM 起从右栏条目摘为页面顶部通栏）
+  // SVG 与速览面板由 hoxxes-map.js 挂载；此处只负责挂载与「在星图上查看」回链高亮
+  var mapEl = document.querySelector(".hxm-hero [data-hxm]");
+  var mapApi = null;
+  if (mapEl && MAP && window.HoxxesMap) {
+    try { mapApi = window.HoxxesMap.mount(mapEl, MAP, { mode: "guide" }); } catch (e) { mapApi = null; }
+  }
+  function focusMap(id) {
+    // 星图就在页面标题正下方：回到页顶，标题与星图一起进入视口
+    if (window.scrollTo) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } }
+    if (mapApi) {
+      if (id) mapApi.select(id, true);
+      else mapApi.reset();
+    }
+  }
   // 地形机制长文
   function renderMech() {
     return '<article class="rsmain__inner">' +
       titleHtml(MECH.en || "Terrain", MECH.zh || "地形机制", "导读", "") +
-      bodyHtml(MECH) +
-      srcHtml(MECH.source, "Terrain") +
+      '<div class="rsb rsb--wide">' + bodyHtml(MECH) + srcHtml(MECH.source, "Terrain") + "</div>" +
       "</article>";
   }
 
@@ -122,6 +145,7 @@
   }
 
   var currentKey = null;
+  var pendingMapFocus = null;
   function select(key, push) {
     var hash = null;
     if (key === "doc:mech") {
@@ -154,12 +178,24 @@
     });
   });
 
+  // 生态区正文里的「在星图上查看」：先记下要高亮的生态区，再由 #biome-map 消费
+  main.addEventListener("click", function (e) {
+    var locate = e.target.closest ? e.target.closest("[data-hxm-locate]") : null;
+    if (locate) pendingMapFocus = locate.getAttribute("data-hxm-locate");
+  });
+
   // 初始定位：服务端渲染了默认详情（地形机制），套用 hash 深链
   // 深链命中有效条目：若左栏收起先展开（不写回 drg-rail 偏好），布局稳定后再 select/reveal
+  function scrollToRail() {
+    var grid = root.querySelector(".rs-grid");
+    if (!grid) return;
+    var y = grid.getBoundingClientRect().top + (window.pageYOffset || 0) - 76;
+    if (window.scrollTo) { try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); } }
+  }
   function deepLink(key) {
     var go = function () {
       select(key, false);
-      setTimeout(function () { window.scrollTo(0, 0); }, 0);
+      setTimeout(scrollToRail, 0);
       // 布局稳定后再对齐一次左栏（窄轨展开有过渡，首次测量可能偏一行）
       setTimeout(function () {
         var on = root.querySelector(".rsitem.is-on");
@@ -174,6 +210,10 @@
     try { h = decodeURIComponent(location.hash || ""); } catch (e) { h = location.hash || ""; }
     if (h === "#mech") {
       deepLink("doc:mech");
+    } else if (h === "#biome-map") {
+      var focus = pendingMapFocus;
+      pendingMapFocus = null;
+      focusMap(focus);
     } else if (h.indexOf("#bio-") === 0) {
       var bid = h.slice(5);
       if (byBio[bid]) deepLink("bio:" + bid);
